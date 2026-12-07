@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;0,900;1,800;1,900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#061433;--navy2:#0A1F52;--royal:#1D4ED8;--xblue:#2350C8;--sky:#3BB4FF;--ice:#E8F3FF}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:7560px;height:1350px;font-family:Montserrat,sans-serif;color:#fff;overflow:hidden;position:relative;
+ background:
+  radial-gradient(900px 700px at 300px 200px, rgba(35,80,200,.45), transparent 70%),
+  radial-gradient(900px 800px at 2700px 1100px, rgba(35,80,200,.35), transparent 70%),
+  radial-gradient(900px 800px at 4900px 200px, rgba(35,80,200,.35), transparent 70%),
+  radial-gradient(900px 800px at 7000px 900px, rgba(35,80,200,.45), transparent 70%),
+  linear-gradient(180deg,#081A45 0%,#061433 55%,#040C24 100%);}
+.abs{position:absolute}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:60px 60px;
+ -webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 75%)}
+.h{font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:-1px;line-height:.95;
+ text-shadow:0 3px 0 #2350C8,0 7px 0 #0E2C7E,0 9px 0 #081A4D,0 22px 40px rgba(0,0,0,.55)}
+.sky{color:var(--sky);text-shadow:0 3px 0 #1D4ED8,0 7px 0 #0E2C7E,0 9px 0 #081A4D,0 0 40px rgba(59,180,255,.45),0 22px 40px rgba(0,0,0,.55)}
+.p{font-weight:600;font-size:40px;line-height:1.3;color:#DCE8FF;text-shadow:0 3px 12px rgba(0,0,0,.5)}
+.p b{color:#fff;font-weight:800}
+.tag{display:inline-flex;align-items:center;gap:14px;padding:14px 28px;border-radius:999px;font-weight:800;font-size:26px;letter-spacing:4px;text-transform:uppercase;
+ background:linear-gradient(90deg,rgba(35,80,200,.55),rgba(35,80,200,.15));border:2px solid rgba(59,180,255,.55);color:#CFE6FF;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.tag i{width:12px;height:12px;border-radius:50%;background:var(--sky);box-shadow:0 0 14px var(--sky)}
+.chip{display:inline-block;padding:12px 24px;border-radius:12px;font-weight:700;font-size:26px;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.18);margin-right:12px;color:#fff}
+.photo{position:absolute;overflow:hidden;clip-path:polygon(7% 0,100% 0,93% 100%,0 100%)}
+.photo img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.12) contrast(1.06)}
+.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(6,20,51,.55))}
+.pshadow{position:absolute;clip-path:polygon(7% 0,100% 0,93% 100%,0 100%);background:linear-gradient(135deg,#3BB4FF,#1D4ED8)}
+.pshadow2{position:absolute;clip-path:polygon(7% 0,100% 0,93% 100%,0 100%);background:#0A2470}
+.badge{position:absolute;display:flex;align-items:center;gap:22px;padding:22px 40px 22px 30px;background:linear-gradient(90deg,#0A1F52,#13348F);border-left:8px solid var(--sky);
+ clip-path:polygon(0 0,100% 0,95% 100%,0 100%);box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.badge span{font-weight:900;font-style:italic;font-size:46px;text-transform:uppercase;letter-spacing:-.5px;text-shadow:0 3px 0 #1D4ED8,0 6px 14px rgba(0,0,0,.5)}
+.num{font-weight:900;font-style:italic;font-size:300px;line-height:1;color:transparent;-webkit-text-stroke:3px rgba(59,180,255,.22)}
+.pager{position:absolute;bottom:50px;font-weight:700;font-size:22px;letter-spacing:4px;color:rgba(255,255,255,.55)}
+.pager b{color:var(--sky)}
+.card{position:absolute;width:445px;height:345px;border-radius:28px;padding:40px 36px;background:linear-gradient(160deg,rgba(35,80,200,.45),rgba(10,31,82,.92));
+ border:2px solid rgba(59,180,255,.35);box-shadow:0 14px 0 #0A2470,0 30px 50px rgba(0,0,0,.45)}
+.card .ic{width:110px;height:110px;border-radius:26px;background:linear-gradient(135deg,#3BB4FF,#1D4ED8);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 0 #0E2C7E,0 0 30px rgba(59,180,255,.35)}
+.card .t{margin-top:32px;font-weight:900;font-style:italic;text-transform:uppercase;font-size:38px;line-height:1.05;text-shadow:0 3px 0 #1D4ED8,0 8px 18px rgba(0,0,0,.5)}
+.card .t small{display:block;font-size:26px;color:#9FD4FF;font-style:normal;font-weight:700;text-transform:none;margin-bottom:6px;text-shadow:none}
+</style></head><body>
+<div class="grid"></div>
+
+<!-- CONTINUOUS LIVERY STRIPES (run through every slide) -->
+<svg class="abs" style="left:0;top:0" width="7560" height="1350" viewBox="0 0 7560 1350">
+ <defs>
+  <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#2350C8"/><stop offset=".5" stop-color="#1D4ED8"/><stop offset="1" stop-color="#2350C8"/></linearGradient>
+  <filter id="glow"><feGaussianBlur stdDeviation="8"/></filter>
+ </defs>
+ <!-- big chevron band like the van livery -->
+ <path d="M-50 1180 L900 1180 L1500 560 L2160 560 L2500 330 L5200 330 L5600 1010 L7000 1010 L7300 700 L7700 700" fill="none" stroke="#2350C8" stroke-opacity=".28" stroke-width="150" stroke-linejoin="round"/>
+ <path d="M-50 1180 L900 1180 L1500 560 L2160 560 L2500 330 L5200 330 L5600 1010 L7000 1010 L7300 700 L7700 700" fill="none" stroke="#3BB4FF" stroke-width="6" filter="url(#glow)" opacity=".9"/>
+ <path d="M-50 1180 L900 1180 L1500 560 L2160 560 L2500 330 L5200 330 L5600 1010 L7000 1010 L7300 700 L7700 700" fill="none" stroke="#9FDBFF" stroke-width="4"/>
+ <path d="M-50 1250 L960 1250 L1560 630 L2200 630 L2540 400 L5160 400 L5560 1080 L7040 1080 L7340 770 L7700 770" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="3" stroke-dasharray="18 14"/>
+ <!-- nodes at sector slides -->
+ <g fill="#061433" stroke="#3BB4FF" stroke-width="6">
+  <circle cx="2700" cy="330" r="18"/><circle cx="3780" cy="330" r="18"/><circle cx="4860" cy="330" r="18"/>
+ </g>
+ <g fill="#3BB4FF"><circle cx="2700" cy="330" r="7"/><circle cx="3780" cy="330" r="7"/><circle cx="4860" cy="330" r="7"/></g>
+</svg>
+
+<!-- ============ SLIDE 1 ============ -->
+<div class="abs" style="left:0;top:0;width:820px;height:250px;background:linear-gradient(180deg,#fff,#E9F0FA);clip-path:polygon(0 0,100% 0,88% 100%,0 100%);box-shadow:0 10px 40px rgba(0,0,0,.4)"></div>
+<div class="abs" style="left:0;top:250px;width:740px;height:10px;background:linear-gradient(90deg,#2350C8,#3BB4FF);clip-path:polygon(0 0,100% 0,99% 100%,0 100%)"></div>
+<img class="abs" src="img/logo_t.png" style="left:46px;top:36px;width:640px">
+<div class="abs h" style="left:70px;top:340px;font-size:112px">Treinamento</div>
+<div class="abs h sky" style="left:70px;top:455px;font-size:112px">de</div>
+<div class="abs h sky" style="left:70px;top:570px;font-size:112px">operadores</div>
+<div class="abs" style="left:74px;top:715px;width:170px;height:8px;background:var(--sky);border-radius:4px;box-shadow:0 0 18px var(--sky)"></div>
+
+<!-- van straddling slide 1 -> 2 -->
+<div class="abs" style="left:600px;top:640px;width:1240px;height:809px;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 24%,#000 80%,transparent 100%)"><div style="width:100%;height:100%;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 22%,#000 78%,transparent 96%)">
+ <img src="img/van.png" style="width:100%;height:100%;object-fit:cover;filter:saturate(1.1) contrast(1.05)">
+</div></div>
+
+<div class="abs" style="left:70px;top:1150px;display:flex;align-items:center;gap:18px;padding:20px 34px;border-radius:999px;background:linear-gradient(90deg,#3BB4FF,#1D4ED8);font-weight:900;font-style:italic;font-size:30px;letter-spacing:1px;box-shadow:0 7px 0 #0A2470,0 18px 30px rgba(0,0,0,.45)">ARRASTE PARA O LADO
+ <svg width="40" height="28" viewBox="0 0 40 28"><path d="M2 14h32M22 3l12 11-12 11" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="pager" style="left:830px;">01<b> / 07</b></div>
+
+<!-- ============ SLIDE 2 ============ -->
+<div class="abs" style="left:1160px;top:110px;width:920px">
+ <div class="tag"><i></i>Pós-venda · XCMG</div>
+ <div class="p" style="margin-top:44px;font-size:52px;line-height:1.22;color:#fff;font-weight:800">Qualifique sua equipe para operar <span style="color:var(--sky)">máquinas e caminhões</span> com mais:</div>
+</div>
+<div class="abs" style="left:1165px;top:450px;display:flex;flex-direction:column;gap:14px;align-items:flex-start">
+ <div class="h" style="font-size:66px">Segurança</div>
+ <div class="h sky" style="font-size:66px">Produtividade</div>
+ <div class="h" style="font-size:66px">Eficiência</div>
+</div>
+<div class="pager" style="left:1990px;">02<b> / 07</b></div>
+
+<!-- ============ SLIDE 3 · MINERAÇÃO ============ -->
+<div class="abs num" style="left:2850px;top:20px">01</div>
+<div class="abs" style="left:2240px;top:100px"><div class="tag"><i></i>Setor 01</div></div>
+<div class="abs h" style="left:2235px;top:390px;font-size:124px">Mineração</div>
+<div class="pshadow2" style="left:2264px;top:574px;width:960px;height:520px"></div>
+<div class="pshadow" style="left:2252px;top:562px;width:960px;height:520px"></div>
+<div class="photo" style="left:2240px;top:550px;width:960px;height:520px"><img src="img/exc.png" style="object-position:40% 60%"></div>
+<div class="badge" style="left:2200px;top:1015px">
+ <svg width="58" height="58" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 54 38 26M26 54 54 26"/><path d="M28 10c10-2 20 2 26 10-8-4-16-4-22 0z"/><path d="M8 20c6-8 16-12 26-10-6 4-8 10-6 16z"/></svg>
+ <span>Mineração</span></div>
+<div class="abs p" style="left:2240px;top:1140px;width:960px;font-size:33px">Escavadeiras e caminhões operando com <b>precisão e segurança</b> em ambientes severos.</div>
+<div class="pager" style="left:3070px;">03<b> / 07</b></div>
+
+<!-- ============ SLIDE 4 · TERRAPLANAGEM ============ -->
+<div class="abs num" style="left:3930px;top:20px">02</div>
+<div class="abs" style="left:3320px;top:100px"><div class="tag"><i></i>Setor 02</div></div>
+<div class="abs h" style="left:3315px;top:400px;font-size:100px">Terraplanagem</div>
+<div class="pshadow2" style="left:3344px;top:574px;width:960px;height:520px"></div>
+<div class="pshadow" style="left:3332px;top:562px;width:960px;height:520px"></div>
+<div class="photo" style="left:3320px;top:550px;width:960px;height:520px"><img src="img/loader.png" style="object-position:55% 55%"></div>
+<div class="badge" style="left:3280px;top:1015px">
+ <svg width="62" height="58" viewBox="0 0 70 60" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="20" y="8" width="20" height="18" rx="2"/><path d="M12 26h36v14H12z"/><rect x="10" y="42" width="42" height="12" rx="6"/><path d="M48 32l12-4v20l-8 2"/></svg>
+ <span>Terraplanagem</span></div>
+<div class="abs p" style="left:3320px;top:1140px;width:960px;font-size:33px">Pás carregadeiras e movimentação de terra com <b>mais rendimento por hora</b>.</div>
+<div class="pager" style="left:4150px;">04<b> / 07</b></div>
+
+<!-- ============ SLIDE 5 · ASFALTO ============ -->
+<div class="abs num" style="left:5010px;top:20px">03</div>
+<div class="abs" style="left:4400px;top:100px"><div class="tag"><i></i>Setor 03</div></div>
+<div class="abs h" style="left:4395px;top:390px;font-size:124px">Asfalto</div>
+<div class="pshadow2" style="left:4424px;top:574px;width:960px;height:520px"></div>
+<div class="pshadow" style="left:4412px;top:562px;width:960px;height:520px"></div>
+<div class="photo" style="left:4400px;top:550px;width:960px;height:520px"><img src="img/roller.png" style="object-position:45% 55%"></div>
+<div class="badge" style="left:4360px;top:1015px">
+ <svg width="58" height="58" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M20 6 8 58M44 6l12 52M32 8v8M32 26v10M32 46v10"/></svg>
+ <span>Setor de Asfalto</span></div>
+<div class="abs p" style="left:4400px;top:1140px;width:960px;font-size:33px">Rolos compactadores e pavimentação com <b>acabamento de qualidade</b> e menos retrabalho.</div>
+<div class="pager" style="left:5230px;">05<b> / 07</b></div>
+
+<!-- ============ SLIDE 6 · BENEFÍCIOS ============ -->
+<div class="abs" style="left:5480px;top:100px"><div class="tag"><i></i>Resultados</div></div>
+<div class="abs h" style="left:5475px;top:210px;font-size:84px;line-height:1.02">O que sua<br><span class="sky">empresa ganha</span></div>
+<div class="card" style="left:5480px;top:470px"><div class="ic"><svg width="62" height="62" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M32 5 54 13v18c0 14-10 23-22 28C20 54 10 45 10 31V13z"/><path d="M21 32l8 8 15-16"/></svg></div>
+ <div class="t"><small>Mais</small>Segurança na operação</div></div>
+<div class="card" style="left:6000px;top:470px"><div class="ic"><svg width="62" height="62" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 54V40M24 54V32M38 54V24M52 54V12"/><path d="M8 30 24 18l12 6L54 8"/><path d="M44 8h10v10"/></svg></div>
+ <div class="t"><small>Maior</small>Produtividade</div></div>
+<div class="card" style="left:5480px;top:870px"><div class="ic"><svg width="62" height="62" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="5"><ellipse cx="26" cy="16" rx="16" ry="6"/><path d="M10 16v10c0 3 7 6 16 6s16-3 16-6V16M10 26v10c0 3 7 6 16 6M10 36v10c0 3 7 6 16 6"/><ellipse cx="42" cy="40" rx="14" ry="5"/><path d="M28 40v10c0 3 6 5 14 5s14-2 14-5V40"/></svg></div>
+ <div class="t"><small>Redução de</small>Custos operacionais</div></div>
+<div class="card" style="left:6000px;top:870px"><div class="ic"><svg width="66" height="62" viewBox="0 0 70 64" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M12 44c0-16 10-28 23-28s23 12 23 28"/><path d="M28 16V10h14v6M35 10v18"/><rect x="5" y="44" width="60" height="9" rx="4"/></svg></div>
+ <div class="t"><small>Mais</small>Desempenho da equipe</div></div>
+<div class="pager" style="left:6310px;">06<b> / 07</b></div>
+
+<!-- ============ SLIDE 7 · CTA ============ -->
+<div class="abs" style="left:6560px;top:100px"><div class="tag"><i></i>Orçamento sob medida</div></div>
+<div class="abs" style="left:6560px;top:240px;width:140px;height:160px;border-radius:24px;background:linear-gradient(135deg,#3BB4FF,#1D4ED8);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 0 #0A2470,0 0 40px rgba(59,180,255,.4)">
+ <svg width="84" height="100" viewBox="0 0 60 72" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="9" width="50" height="60" rx="6"/><rect x="19" y="3" width="22" height="12" rx="3"/><path d="M14 31l4 4 7-8M14 49l4 4 7-8M32 32h14M32 50h14"/></svg></div>
+<div class="abs h" style="left:6555px;top:450px;font-size:118px;line-height:.98">Venha<br>fazer seu<br><span class="sky">orçamento!</span></div>
+<div class="abs" style="left:6562px;top:840px;width:8px;height:150px;background:var(--sky);border-radius:4px;box-shadow:0 0 16px var(--sky)"></div>
+<div class="abs p" style="left:6600px;top:835px;width:860px;font-size:38px">Qualificações <b>personalizadas para a realidade da sua operação</b>, com foco em economia e desempenho.</div>
+<div class="abs" style="left:6560px;top:1045px;display:flex;align-items:center;gap:18px;padding:24px 40px;border-radius:999px;background:linear-gradient(90deg,#3BB4FF,#1D4ED8);font-weight:900;font-style:italic;font-size:34px;box-shadow:0 8px 0 #0A2470,0 20px 34px rgba(0,0,0,.45)">FALE COM A GENTE NO DIRECT
+ <svg width="40" height="28" viewBox="0 0 40 28"><path d="M2 14h32M22 3l12 11-12 11" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="abs" style="left:6950px;top:1185px;width:610px;height:165px;background:linear-gradient(180deg,#fff,#E9F0FA);clip-path:polygon(12% 0,100% 0,100% 100%,0 100%);box-shadow:0 -10px 40px rgba(0,0,0,.4)"></div>
+<img class="abs" src="img/logo_t.png" style="left:7085px;top:1196px;width:440px">
+<div class="pager" style="left:6560px;bottom:44px">07<b> / 07</b></div>
+</body></html>
