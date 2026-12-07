@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Podcast Carga Total</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  proposta interna, confiante e direta, falada como o Volt fala
+   IDEA   a capa de um episódio: o mesmo mundo azul-noite e ciano dos posts do Volt
+   PICTURE a logo Carga Total grande (microfone + raio + anel de bateria cheio), depois o reel real
+   COLOUR noite #050f38 a #0a1f6b, ciano Inovar #35d3ff, azul #2b63d9, branco
+   TYPE   Anton nos títulos (igual aos posts) + Archivo no texto
+   LAYOUT logo e nome lado a lado no laptop, empilhados no celular; seções em faixas largas */
+:root{color-scheme:dark;--bg:#050f38;--bg2:#0a1f6b;--panel:#0d2470;--ink:#ffffff;--mut:#b9c8ea;--cy:#35d3ff;--bl:#2b63d9;--line:rgba(53,211,255,.28)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--cy)}
+img,video,svg{max-width:100%}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;letter-spacing:.005em;margin:0 0 .4em;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,48px)}
+h3{font-size:24px}
+p{margin:0 0 1em;max-width:68ch}
+.mut{color:var(--mut)}
+nav{position:sticky;top:0;z-index:5;background:rgba(5,15,56,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .in{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px)}
+nav a{flex:none;color:var(--mut);text-decoration:none;font-weight:600;font-size:14px;padding:8px 12px;border-radius:999px}
+nav a:hover,nav a:focus-visible{color:var(--bg);background:var(--cy);outline:none}
+.hero{background:radial-gradient(ellipse at 70% 30%,#173fae 0%,var(--bg2) 40%,var(--bg) 85%)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,64px);align-items:center}
+.pill{display:inline-flex;gap:8px;align-items:center;border:1.5px solid var(--line);border-radius:999px;padding:6px 16px;font-weight:800;font-size:14px;color:var(--ink);margin-bottom:18px}
+.pill svg{width:14px;height:16px}
+.name{font-size:clamp(64px,10vw,132px);color:var(--cy);text-shadow:0 0 28px rgba(53,211,255,.55);margin:0;line-height:.95}
+.tag{font-size:clamp(20px,2.4vw,28px);font-weight:800;margin:.3em 0 .8em}
+.ask{font-size:18px;color:var(--mut)}
+.logo{width:min(440px,100%);margin-inline:auto;display:block;filter:drop-shadow(0 18px 40px rgba(0,0,0,.45))}
+.logo .seg{animation:charge 2.4s ease-out both}
+@keyframes charge{from{opacity:.12}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.logo .seg{animation:none}}
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}
+.card p:last-child{margin:0}
+.num{font-family:Anton,Impact,sans-serif;font-size:clamp(34px,4vw,46px);color:var(--cy);line-height:1}
+.alt{background:#ffffff;color:#06123d}
+.alt .mut{color:#3b4a78}
+.alt .card{background:#eef3ff;border-color:#cfdcff}
+.alt a{color:#1d4fc4}
+.brand{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin-top:20px}
+.tile{border-radius:18px;padding:22px;display:grid;place-items:center;min-height:220px;text-align:center}
+.tile svg{width:130px;height:130px}
+.wm{font-family:Anton,Impact,sans-serif;font-size:34px;line-height:1;margin-top:10px}
+.wm small{display:block;font-family:Archivo,sans-serif;font-weight:600;font-size:13px;margin-top:6px;letter-spacing:.02em}
+.sw{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.sw span{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
+.sw i{width:28px;height:28px;border-radius:8px;border:1px solid #cfdcff;display:block}
+.names{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin-top:18px}
+.names div{border:1px dashed #b7c8f3;border-radius:14px;padding:14px 16px}
+.names b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:22px;display:block}
+.reel{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.cover{width:100%;aspect-ratio:9/16;border-radius:22px;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 60%,#173fae,#050f38 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;gap:4px}
+.cover b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(48px,7vw,64px);line-height:1}
+.cover b.c{color:var(--cy);text-shadow:0 0 22px rgba(53,211,255,.6);margin-bottom:18px}
+.cover em{font-style:normal;color:var(--cy);font-weight:800}
+.cover small{color:var(--mut);font-size:13px;margin-top:24px}
+ol.steps{list-style:none;padding:0;margin:0;display:grid;gap:12px;counter-reset:s}
+ol.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start}
+ol.steps li::before{counter-increment:s;content:counter(s);width:44px;height:44px;border-radius:50%;background:var(--cy);color:var(--bg);font-family:Anton,sans-serif;font-size:22px;display:grid;place-items:center}
+.ep{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}
+.ep div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.ep b{display:block;font-size:17px}
+.ep span{color:var(--mut);font-size:15px}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+fieldset{border:0;margin:0 0 18px;padding:0}
+legend{font-weight:800;margin-bottom:10px}
+.opt{display:flex;flex-wrap:wrap;gap:8px}
+.opt label{flex:1 1 150px;cursor:pointer}
+.opt input{position:absolute;opacity:0}
+.opt span{display:block;border:1.5px solid #b7c8f3;border-radius:14px;padding:12px 14px;min-height:44px;background:#fff}
+.opt span b{display:block}
+.opt span small{color:#3b4a78;font-size:13px}
+.opt input:checked+span{border-color:#1d4fc4;background:#dbe6ff;box-shadow:inset 0 0 0 1px #1d4fc4}
+.opt input:focus-visible+span{outline:3px solid #35d3ff;outline-offset:2px}
+.res{background:#06123d;color:#fff;border-radius:20px;padding:24px;display:grid;gap:14px;align-content:start}
+.res .row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid rgba(255,255,255,.14);padding-bottom:10px}
+.res .row b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.res .big{font-family:Anton,sans-serif;font-size:clamp(40px,5vw,60px);color:var(--cy);line-height:1;white-space:nowrap}
+.note{font-size:13px;color:#3b4a78}
+.res .note,.res .mut{color:var(--mut)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #cfdcff;vertical-align:top}
+th{font-weight:800}
+td.r,th.r{text-align:right;white-space:nowrap}
+.ex{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.ex .card{display:flex;flex-direction:column;gap:6px}
+.ex .who{font-size:13px;color:var(--mut);font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:var(--cy);color:var(--bg);font-weight:800;text-decoration:none;font-size:15px}
+.btn.ghost{background:transparent;color:var(--cy);border:1.5px solid var(--cy)}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.road{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:4px solid var(--cy);margin-top:8px}
+.road div{padding:18px 18px 0 0;position:relative}
+.road div::before{content:"";position:absolute;top:-12px;left:0;width:20px;height:20px;border-radius:50%;background:var(--cy);box-shadow:0 0 0 5px var(--bg)}
+.road b{font-family:Anton,sans-serif;font-weight:400;font-size:22px;display:block;margin-top:6px}
+.road ul{margin:6px 0 0;padding-left:18px;color:var(--mut)}
+footer{background:#030a28;color:var(--mut);font-size:14px}
+@media(max-width:820px){.hero .in,.reel,.calc{grid-template-columns:minmax(0,1fr)}.hero .logo{order:-1;width:min(300px,80%)}.reel .cover{max-width:300px;margin-inline:auto}}
+@media(max-width:600px){.road{grid-template-columns:minmax(0,1fr);border-top:0;border-left:4px solid var(--cy);padding-left:18px}.road div{padding:0 0 18px}.road div::before{left:-30px;top:4px}table{font-size:13px}th,td{padding:8px 6px}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="lg" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#123a9e"/><stop offset="1" stop-color="#050f38"/></radialGradient>
+    <linearGradient id="lm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#b9c8ea"/></linearGradient>
+    <symbol id="mark" viewBox="0 0 400 400">
+      <circle cx="200" cy="200" r="196" fill="url(#lg)"/>
+      <g fill="#35d3ff" id="ring"></g>
+      <path d="M138 196v14a62 62 0 0 0 124 0v-14" fill="none" stroke="#2b63d9" stroke-width="12" stroke-linecap="round"/>
+      <rect x="160" y="92" width="80" height="150" rx="40" fill="url(#lm)" stroke="#0a1f6b" stroke-width="4"/>
+      <path d="M172 132h56M168 152h64M168 172h64M168 192h64M172 212h56" stroke="#9fb2df" stroke-width="4" stroke-linecap="round"/>
+      <path d="M212 104l-38 76h26l-14 58 44-84h-28l16-50z" fill="#35d3ff" stroke="#050f38" stroke-width="6" stroke-linejoin="round"/>
+      <rect x="194" y="272" width="12" height="30" rx="4" fill="#2b63d9"/>
+      <rect x="160" y="300" width="80" height="12" rx="6" fill="#2b63d9"/>
+    </symbol>
+    <symbol id="bolt" viewBox="0 0 14 16"><path d="M9 0L1 9h5l-2 7 8-9H7l2-7z" fill="#35d3ff"/></symbol>
+  </defs>
+</svg>
+
+<nav><div class="in">
+  <a href="#ideia">A ideia</a><a href="#marca">Nome e logo</a><a href="#volt">O que já fazemos</a><a href="#formato">Formato</a><a href="#pautas">Pautas</a><a href="#investimento">Investimento</a><a href="#exemplos">Exemplos</a><a href="#plano">Plano 90 dias</a>
+</div></nav>
+
+<header class="band hero">
+  <div class="in">
+    <div>
+      <span class="pill"><svg><use href="#bolt"/></svg>Grupo Inovar Service · proposta</span>
+      <h1 class="name">Carga Total</h1>
+      <p class="tag">O podcast do Grupo Inovar: máquina, oficina e quem bota a obra pra andar.</p>
+      <p class="ask">Proposta para investir num videocast próprio, gravado em vídeo e cortado em reels. Esta página reúne nome, logo, formato, pautas, custo estimado e exemplos de outras empresas, para a gente analisar e decidir junto.</p>
+    </div>
+    <svg class="logo" id="heroLogo" viewBox="0 0 400 400" role="img" aria-label="Logo Carga Total: microfone com raio dentro de um anel de bateria cheio"></svg>
+  </div>
+</header>
+
+<section class="band" id="ideia"><div class="in">
+  <h2>Por que um podcast faz sentido para a Inovar</h2>
+  <p class="mut">Quem compra manutenção de máquina pesada compra confiança. Um videocast mostra a equipe falando de igual pra igual com o cliente, e cada episódio vira semanas de conteúdo para as redes.</p>
+  <div class="grid g3">
+    <div class="card"><div class="num">1 → 8</div><h3>Um episódio, vários cortes</h3><p class="mut">Uma gravação de 30 a 40 minutos rende de 6 a 10 cortes verticais para Reels, Shorts e TikTok, além do episódio inteiro no YouTube e no Spotify.</p></div>
+    <div class="card"><div class="num">B2B</div><h3>Autoridade técnica</h3><p class="mut">Construtoras, mineradoras, agro e frotistas pesquisam antes de fechar. Ver o técnico explicando um problema real vale mais que um anúncio.</p></div>
+    <div class="card"><div class="num">Volt</div><h3>Já temos um personagem</h3><p class="mut">O Volt abre e fecha o episódio, apresenta quadros e liga o podcast ao que a gente já posta toda semana.</p></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="marca"><div class="in">
+  <h2>Nome e logo</h2>
+  <p><b>Carga Total</b> tem duplo sentido: a carga da caçamba e a bateria cheia do Volt. É curto, fácil de falar no áudio e combina com o raio da marca. A logo junta microfone, raio e um anel de 12 segmentos acesos, como uma bateria em carga máxima.</p>
+  <div class="brand">
+    <div class="tile" style="background:#050f38;color:#fff"><div><svg><use href="#mark"/></svg><div class="wm">CARGA TOTAL<small style="color:#35d3ff">podcast do Grupo Inovar</small></div></div></div>
+    <div class="tile" style="background:#fff;border:1px solid #cfdcff"><div><svg><use href="#mark"/></svg><div class="wm" style="color:#06123d">CARGA TOTAL<small style="color:#1d4fc4">podcast do Grupo Inovar</small></div></div></div>
+    <div class="tile" style="background:#35d3ff;color:#06123d"><div><svg><use href="#mark"/></svg><div class="wm">CARGA TOTAL<small>ep. 01 · Spotify e YouTube</small></div></div></div>
+  </div>
+  <div class="sw">
+    <span><i style="background:#050f38"></i>Noite #050F38</span>
+    <span><i style="background:#0a1f6b"></i>Azul Inovar #0A1F6B</span>
+    <span><i style="background:#2b63d9"></i>Caçamba #2B63D9</span>
+    <span><i style="background:#35d3ff"></i>Ciano Volt #35D3FF</span>
+    <span><i style="background:#fff"></i>Branco</span>
+    <span>Títulos em Anton, texto em Archivo, igual aos posts.</span>
+  </div>
+  <h3 style="margin-top:28px">Outros nomes para votar</h3>
+  <div class="names">
+    <div><b>Papo de Pátio</b><span class="mut">Conversa de canteiro e oficina, bem informal.</span></div>
+    <div><b>Inovar Cast</b><span class="mut">Direto, reforça a marca, menos personalidade.</span></div>
+    <div><b>Alta Tensão</b><span class="mut">Puxa o lado elétrico do Volt, tom mais intenso.</span></div>
+    <div><b>Hora da Preventiva</b><span class="mut">Bem técnico, deixa claro o assunto principal.</span></div>
+  </div>
+</div></section>
+
+<section class="band" id="volt"><div class="in reel">
+  <div class="cover"><span class="pill"><svg><use href="#bolt"/></svg>Grupo Inovar Service</span><b>VERDADE</b><b class="c">OU MITO?</b><span>Com o <em>Volt</em>, o caminhãozinho elétrico</span><small>Reel de 35 s · arquivo semana-volt/volt-reels-verdade-ou-mito.mp4</small></div>
+  <div>
+    <h2>O que já fazemos vira quadro do podcast</h2>
+    <p class="mut">O reel "Verdade ou Mito?" com o Volt, da mídia desta semana, mostra o tom que o podcast pode ter: leve, visual e com informação útil.</p>
+    <ol class="steps">
+      <li><div><b>Verdade ou Mito do Volt</b><br><span class="mut">O convidado responde 3 mitos de manutenção. Vira corte pronto.</span></div></li>
+      <li><div><b>Dica do Volt</b><br><span class="mut">Fechamento com uma dica prática de 60 segundos.</span></div></li>
+      <li><div><b>Causo de campo</b><br><span class="mut">O técnico conta uma máquina que chegou parada e como resolveu.</span></div></li>
+    </ol>
+  </div>
+</div></section>
+
+<section class="band" id="formato" style="background:var(--bg2)"><div class="in">
+  <h2>Formato proposto</h2>
+  <div class="grid g2">
+    <div class="card"><h3>Como é o episódio</h3><p class="mut">Videocast de 30 a 40 minutos, gravado com 2 câmeras na sede ou na oficina, com máquina ao fundo. Um apresentador fixo da Inovar e um convidado. Publicação a cada 15 dias no YouTube e no Spotify.</p></div>
+    <div class="card"><h3>Quem a gente chama</h3><p class="mut">Clientes que tiveram ganho com a manutenção, técnicos e mecânicos da casa, operadores com muitos anos de máquina, fornecedores de peças e lubrificantes, gestores de frota.</p></div>
+    <div class="card"><h3>Roteiro de cada gravação</h3><p class="mut">Abertura com o Volt (30 s), conversa principal em 3 blocos, quadro "Verdade ou Mito", causo de campo, Dica do Volt e chamada para orçamento no WhatsApp.</p></div>
+    <div class="card"><h3>Depois da gravação</h3><p class="mut">Episódio completo editado, capa com a logo, 6 a 10 cortes verticais com legenda, 1 carrossel com os pontos principais e trechos para stories.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="pautas"><div class="in">
+  <h2>Primeiras 8 pautas</h2>
+  <div class="ep">
+    <div><b>01 · Quem é o Grupo Inovar</b><span>A história da empresa e o nascimento do Volt.</span></div>
+    <div><b>02 · Preventiva x corretiva</b><span>Quanto custa deixar a máquina parar.</span></div>
+    <div><b>03 · Os 3 sinais de alerta</b><span>Luz no painel, perda de força, barulho e vazamento.</span></div>
+    <div><b>04 · Conversa com um operador</b><span>O que o operador vê antes de todo mundo.</span></div>
+    <div><b>05 · Hidráulica sem mistério</b><span>Mangueiras, óleo e contaminação.</span></div>
+    <div><b>06 · Cliente convidado</b><span>Antes e depois de um contrato de manutenção.</span></div>
+    <div><b>07 · Peça original ou paralela?</b><span>Com um fornecedor de peças.</span></div>
+    <div><b>08 · Mitos de máquina pesada</b><span>Episódio especial Verdade ou Mito do Volt.</span></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="investimento"><div class="in">
+  <h2>Quanto custa: simule o investimento</h2>
+  <p class="mut">Escolha o tipo de estrutura, quem edita e o ritmo. Os valores são estimativas de mercado em reais, para comparar caminhos. Antes de decidir, vale pedir 2 ou 3 orçamentos.</p>
+  <div class="calc">
+    <form id="f">
+      <fieldset><legend>Estrutura de gravação</legend><div class="opt">
+        <label><input type="radio" name="kit" value="enxuto" checked><span><b>Enxuto</b><small>celular bom, 2 lapelas, luz e tripé</small></span></label>
+        <label><input type="radio" name="kit" value="proprio"><span><b>Estúdio próprio</b><small>2 câmeras, 2 microfones, mesa, luz e cenário</small></span></label>
+        <label><input type="radio" name="kit" value="alugado"><span><b>Estúdio alugado</b><small>paga por gravação, sem compra</small></span></label>
+      </div></fieldset>
+      <fieldset><legend>Edição</legend><div class="opt">
+        <label><input type="radio" name="ed" value="interna" checked><span><b>Equipe interna</b><small>mídia da Inovar edita</small></span></label>
+        <label><input type="radio" name="ed" value="fora"><span><b>Editor freelancer</b><small>episódio + cortes</small></span></label>
+      </div></fieldset>
+      <fieldset><legend>Episódios por mês</legend><div class="opt">
+        <label><input type="radio" name="ep" value="2" checked><span><b>2 por mês</b><small>quinzenal</small></span></label>
+        <label><input type="radio" name="ep" value="4"><span><b>4 por mês</b><small>semanal</small></span></label>
+      </div></fieldset>
+    </form>
+    <div class="res" aria-live="polite">
+      <div><span class="mut">Total nos primeiros 6 meses</span><div class="big" id="tot">R$ 0</div></div>
+      <div class="row"><span>Compra de equipamento</span><b id="setup"></b></div>
+      <div class="row"><span>Custo mensal</span><b id="mes"></b></div>
+      <div class="row"><span>Episódios em 6 meses</span><b id="neps"></b></div>
+      <div class="row"><span>Cortes para redes em 6 meses</span><b id="ncut"></b></div>
+      <div class="row"><span>Custo por episódio no período</span><b id="per"></b></div>
+      <p class="note" style="margin:0">O mensal inclui hospedagem, café e lanche para convidados e trilha licenciada.</p>
+    </div>
+  </div>
+  <h3 style="margin-top:32px">De onde vêm os números</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>Item</th><th>O que inclui</th><th class="r">Estimativa</th></tr></thead>
+    <tbody>
+      <tr><td>Kit enxuto</td><td>2 microfones de lapela sem fio, LED com softbox, tripés, cartão de memória (usa celular que já temos)</td><td class="r">R$ 4.500</td></tr>
+      <tr><td>Estúdio próprio</td><td>2 câmeras, 2 microfones dinâmicos com braço, interface ou mesa de áudio, 3 luzes, mesa, painel de fundo com logo</td><td class="r">R$ 22.000</td></tr>
+      <tr><td>Estúdio alugado</td><td>Diária ou turno com operador e câmeras</td><td class="r">R$ 900 por gravação</td></tr>
+      <tr><td>Editor freelancer</td><td>Episódio completo + 8 cortes legendados</td><td class="r">R$ 700 por episódio</td></tr>
+      <tr><td>Custos fixos</td><td>Hospedagem do áudio, trilha, recepção dos convidados</td><td class="r">R$ 250 por mês</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Valores aproximados de referência, sem cotação formal. Cortes estimados em 8 por episódio.</p>
+</div></section>
+
+<section class="band" id="exemplos"><div class="in">
+  <h2>Empresas que já fazem e servem de exemplo</h2>
+  <p class="mut">Podcasts e videocasts de empresas do setor industrial, de manutenção e do agro no Brasil. Os links abrem fora desta página.</p>
+  <div class="ex" id="ex"></div>
+</div></section>
+
+<section class="band" id="plano" style="background:var(--bg2)"><div class="in">
+  <h2>Plano de 90 dias</h2>
+  <div class="road">
+    <div><span class="mut">Mês 1</span><b>Montar</b><ul><li>Aprovar nome e logo</li><li>Comprar ou reservar estrutura</li><li>Definir apresentador</li><li>Gravar episódio piloto</li></ul></div>
+    <div><span class="mut">Mês 2</span><b>Lançar</b><ul><li>Teaser com o Volt nas redes</li><li>Publicar ep. 01 e 02</li><li>Postar cortes 3x por semana</li><li>Convidar primeiro cliente</li></ul></div>
+    <div><span class="mut">Mês 3</span><b>Medir</b><ul><li>Visualizações e retenção no YouTube</li><li>Alcance dos cortes</li><li>Contatos no WhatsApp vindos do podcast</li><li>Decidir se continua ou ajusta</li></ul></div>
+  </div>
+  <h3 style="margin-top:36px">O que precisamos decidir</h3>
+  <ol class="steps">
+    <li><div><b>Nome:</b> Carga Total ou uma das alternativas.</div></li>
+    <li><div><b>Estrutura:</b> começar enxuto e crescer, ou montar estúdio próprio de uma vez.</div></li>
+    <li><div><b>Apresentador:</b> quem da Inovar fica à frente do microfone.</div></li>
+    <li><div><b>Data do piloto:</b> sugestão de gravar ainda em janeiro.</div></li>
+  </ol>
+</div></section>
+
+<footer class="band"><div class="in">Proposta interna de mídia · Grupo Inovar Service · dezembro de 2026. Nome, logo e valores são propostas para análise.</div></footer>
+
+<script>
+{
+  // anel de bateria da logo
+  const ring = document.getElementById('ring');
+  let segs = '';
+  for (let i = 0; i < 12; i++) segs += `<rect class="seg" x="193" y="22" width="14" height="34" rx="5" transform="rotate(${i*30} 200 200)" style="animation-delay:${i*0.12}s"/>`;
+  ring.innerHTML = segs;
+  document.getElementById('heroLogo').innerHTML = '<use href="#mark"/>';
+
+  // simulador
+  const KIT = {enxuto:{setup:4500,rec:0},proprio:{setup:22000,rec:0},alugado:{setup:0,rec:900}};
+  const ED = {interna:0,fora:700};
+  const FIX = 250, CUT = 8, MESES = 6;
+  const brl = v => 'R$ ' + Math.round(v).toLocaleString('pt-BR');
+  const f = document.getElementById('f');
+  const $ = id => document.getElementById(id);
+  const calc = () => {
+    const k = KIT[f.kit.value], ed = ED[f.ed.value], ep = +f.ep.value;
+    const mes = FIX + ep * (k.rec + ed);
+    const tot = k.setup + mes * MESES;
+    const n = ep * MESES;
+    $('tot').textContent = brl(tot);
+    $('setup').textContent = brl(k.setup);
+    $('mes').textContent = brl(mes);
+    $('neps').textContent = n;
+    $('ncut').textContent = n * CUT;
+    $('per').textContent = brl(tot / n);
+  };
+  f.addEventListener('change', calc);
+  calc();
+
+  // exemplos
+  const EX = [
+    {n:'Papo Manutenção',w:'TRACTIAN + Revista Manutenção',d:'Podcast e webcast sobre manutenção industrial. Bom modelo de conversa técnica com convidados do setor.',u:'https://tractian.com/materiais/podcast/papo-manutencao',q:'Papo Manutenção Tractian'},
+    {n:'Giro Industrial',w:'TRACTIAN',d:'Entrevistas sobre carreira e empreendedorismo na indústria. Mostra como dar rosto às pessoas da área.',u:'https://tractian.com/blog/podcast/giro-industrial',q:'Giro Industrial Tractian podcast'},
+    {n:'DynaTalks',w:'Dynamox',d:'Podcast de empresa brasileira de monitoramento de máquinas, também publicado no YouTube.',u:'https://www.audible.com.au/podcast/DynaTalks/episodes/B0CNTL8R37',q:'DynaTalks Dynamox'},
+    {n:'CIO no Agronegócio',w:'Deloitte Brasil',d:'Videocast com executivos da Jacto e da Coopercitrus. Referência de formato com convidados de cliente.',u:'https://www.deloitte.com/br/pt/our-thinking/mundo-corporativo/videocasts/cio-no-agronegocio.html',q:'Deloitte videocast CIO no agronegócio'},
+    {n:'Videocast no Show Safra',w:'Jotabasso + Canal Rural',d:'Videocast gravado dentro de uma feira do agro. Ideia para gravar episódios em eventos e obras.',u:'https://www.canalrural.com.br/agricultura/jotabasso-e-canal-rural-produzem-videocast-na-show-safra-2023/',q:'Jotabasso videocast Show Safra'},
+    {n:'Ciência em Campo',w:'Embrapa',d:'Podcast em formato de histórias, no Spotify e no YouTube. Modelo para o quadro Causo de campo.',u:'https://www.abcdacomunicacao.com.br/novo-podcast-ciencia-em-campo-revela-bastidores-da-pesquisa-agropecuaria/',q:'Embrapa Ciência em Campo podcast'},
+    {n:'MF Cast Expert',w:'Grupo MF Rural',d:'Podcast com foco em conteúdo técnico para o agronegócio, feito por um grupo empresarial.',u:'https://www.abcdacomunicacao.com.br/grupo-mf-rural-lanca-mf-cast-expert-com-foco-em-conteudo-tecnico-para-o-agronegocio/',q:'MF Cast Expert MF Rural'}
+  ];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  $('ex').innerHTML = EX.map(e => `<div class="card"><span class="who">${esc(e.w)}</span><h3 style="margin:0">${esc(e.n)}</h3><p class="mut">${esc(e.d)}</p><div class="btns"><a class="btn" href="${esc(e.u)}" target="_blank" rel="noopener">Ver o podcast</a><a class="btn ghost" href="https://www.youtube.com/results?search_query=${encodeURIComponent(e.q)}" target="_blank" rel="noopener">Vídeos no YouTube</a></div></div>`).join('');
+}
+</script>
+</body>
+</html>
