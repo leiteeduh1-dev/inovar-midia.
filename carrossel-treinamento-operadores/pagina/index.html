@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carrossel Treinamento de Operadores</title>
+<meta name="claude:search" content="Carrossel contínuo de Instagram com sete slides sobre treinamento de operadores de máquinas pesadas XCMG para mineração, terraplanagem e asfalto. A página mostra o carrossel animado dentro de um celular, que passa sozinho ou com setas, a vista panorâmica de todos os slides juntos, as imagens finais para salvar e a legenda pronta para copiar. Visual azul-marinho com faixas azuis e letras grossas em itálico.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;0,900;1,800;1,900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: lançamento de campanha, confiante, técnico
+   IDEA: a faixa da pintura da van MasterDrive que atravessa todos os slides
+   PICTURE: o carrossel ao vivo num celular, com cada slide entrando animado
+   COLOUR: azul-marinho Inovar #061433, azul XCMG #2350C8, azul-céu #3BB4FF; brancos
+   TYPE/LAYOUT: Montserrat 900 itálico + Montserrat; celular e roteiro lado a lado, depois panorâmica, slides e legenda */
+:root{color-scheme:dark;--bg:#040C24;--navy:#061433;--n2:#0A1F52;--x:#2350C8;--sky:#3BB4FF;--ink:#EAF2FF;--mut:#9DB3D9;--line:rgba(120,170,255,.18)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{padding:clamp(36px,5vw,72px) 0}
+h1,h2{font-weight:900;font-style:italic;text-transform:uppercase;line-height:1.02;margin:0;text-wrap:balance;letter-spacing:-.5px}
+h1{font-size:clamp(34px,5.2vw,64px);text-shadow:0 3px 0 #2350C8,0 6px 0 #0E2C7E,0 16px 30px rgba(0,0,0,.5)}
+h1 span,h2 span{color:var(--sky)}
+h2{font-size:clamp(28px,3.4vw,42px);text-shadow:0 3px 0 #2350C8,0 6px 0 #0E2C7E,0 14px 26px rgba(0,0,0,.5)}
+.lead{color:var(--mut);max-width:62ch;margin:14px 0 0;font-weight:500}
+/* topo */
+.top{position:relative;overflow:hidden;background:radial-gradient(900px 500px at 15% 0%,rgba(35,80,200,.5),transparent 70%),linear-gradient(180deg,#0A1F52,#040C24)}
+.top::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-30px;height:70px;background:linear-gradient(90deg,transparent,rgba(35,80,200,.45) 20%,rgba(59,180,255,.5) 50%,rgba(35,80,200,.45) 80%,transparent);transform:skewY(-2deg);filter:blur(1px);opacity:.55}
+.brand{display:inline-block;background:linear-gradient(180deg,#fff,#E9F0FA);padding:12px 40px 12px 18px;clip-path:polygon(0 0,100% 0,92% 100%,0 100%);margin-bottom:26px}
+.brand img{height:54px;display:block}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.meta span{border:1px solid var(--line);background:rgba(35,80,200,.18);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600;color:#CFE2FF;white-space:nowrap}
+/* palco */
+.stagewrap{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start;margin-top:clamp(28px,4vw,48px);position:relative;z-index:1}
+@media(max-width:860px){.stagewrap{grid-template-columns:minmax(0,1fr)}.phone{margin:0 auto}}
+.phone{width:100%;max-width:430px;background:#0b0f1a;border-radius:44px;padding:12px;box-shadow:0 0 0 2px #1d2740,0 40px 80px rgba(0,0,0,.6),0 0 90px rgba(35,80,200,.35)}
+.screen{background:#000;border-radius:34px;overflow:hidden}
+.ig{display:flex;align-items:center;gap:10px;padding:14px 14px 10px;font-size:14px;font-weight:700;color:#fff}
+.ig .av{width:34px;height:34px;border-radius:50%;padding:2px;background:conic-gradient(#3BB4FF,#2350C8,#3BB4FF)}
+.ig .av i{display:block;width:100%;height:100%;border-radius:50%;background:#fff url(img/logo.png) center/88% no-repeat}
+.ig small{display:block;font-weight:500;color:#aaa;font-size:12px}
+.ig b{margin-left:auto;font-size:13px;color:#ccc;font-weight:600}
+.view{position:relative;aspect-ratio:1080/1350;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;background:#061433;overscroll-behavior-x:contain}
+.view::-webkit-scrollbar{display:none}
+.track{position:relative;display:flex;width:700%;height:100%}
+.track>.snap{flex:1 0 0;scroll-snap-align:start;height:100%}
+.sbox{position:absolute;left:0;top:0;pointer-events:none}
+.count{position:absolute;top:12px;right:12px;z-index:3;background:rgba(0,0,0,.6);color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
+.vwrap{position:relative}
+.bar{display:flex;align-items:center;gap:10px;padding:12px 14px 16px;color:#fff}
+.dots{display:flex;gap:5px;margin:0 auto}
+.dots i{width:6px;height:6px;border-radius:50%;background:#555;transition:.3s}
+.dots i.on{background:var(--sky);width:18px;border-radius:4px}
+.prog{height:3px;background:#1b2238;position:relative;overflow:hidden}
+.prog i{position:absolute;inset:0;background:linear-gradient(90deg,#2350C8,#3BB4FF);transform-origin:0 50%;transform:scaleX(0)}
+.ctrl{display:flex;gap:10px;justify-content:center;margin-top:18px}
+.btn{min-height:46px;min-width:46px;padding:0 18px;border-radius:999px;border:1.5px solid rgba(59,180,255,.5);background:rgba(35,80,200,.25);color:#fff;font:800 15px Montserrat,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px;justify-content:center;transition:transform .15s,background .15s}
+.btn:hover{background:rgba(35,80,200,.5);transform:translateY(-2px)}
+.btn:focus-visible,.list button:focus-visible,.pano:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.btn.pri{background:linear-gradient(90deg,#3BB4FF,#1D4ED8);border-color:transparent;box-shadow:0 5px 0 #0A2470}
+/* roteiro */
+.list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.list button{width:100%;text-align:left;display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:center;padding:14px 16px;border-radius:16px;border:1.5px solid var(--line);background:rgba(10,31,82,.45);color:var(--ink);font:inherit;cursor:pointer;transition:background .25s,border-color .25s,transform .25s}
+.list button:hover{transform:translateX(4px)}
+.list button.on{background:linear-gradient(90deg,rgba(35,80,200,.6),rgba(10,31,82,.6));border-color:var(--sky);box-shadow:0 0 30px rgba(59,180,255,.18)}
+.list .n{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:900;font-style:italic;font-size:22px;background:#0A1F52;border:1.5px solid var(--line);color:var(--sky)}
+.list .on .n{background:linear-gradient(135deg,#3BB4FF,#1D4ED8);color:#fff;border-color:transparent}
+.list strong{display:block;font-weight:800;font-size:17px}
+.list span{display:block;color:var(--mut);font-size:14px;line-height:1.4}
+.side h2{margin-bottom:18px}
+/* panorama */
+.pano{position:relative;margin-top:26px;border-radius:14px;overflow:hidden;cursor:pointer;border:1.5px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.pano img{display:block;width:100%;height:auto}
+.pano .win{position:absolute;top:0;bottom:0;width:calc(100%/7);border:3px solid var(--sky);border-radius:6px;box-shadow:0 0 0 9999px rgba(4,12,36,.45),0 0 24px var(--sky);transition:left .6s cubic-bezier(.6,0,.2,1)}
+.pano .seams{position:absolute;inset:0;display:grid;grid-template-columns:repeat(7,1fr)}
+.pano .seams i{border-right:1px dashed rgba(255,255,255,.35)}.pano .seams i:last-child{border:0}
+.hint{color:var(--mut);font-size:14px;margin-top:12px}
+/* grade */
+.grid7{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:26px}
+.grid7 a{display:block;border-radius:12px;overflow:hidden;border:1.5px solid var(--line);transition:transform .25s,border-color .25s;text-decoration:none;color:var(--mut);font-size:13px;font-weight:700;background:#0A1F52}
+.grid7 a:hover{transform:translateY(-4px);border-color:var(--sky)}
+.grid7 img{display:block;width:100%;aspect-ratio:1080/1350;object-fit:cover}
+.grid7 span{display:block;padding:8px 10px}
+/* legenda */
+.cap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:860px){.cap{grid-template-columns:minmax(0,1fr)}}
+.capbox{background:rgba(10,31,82,.55);border:1.5px solid var(--line);border-radius:18px;padding:22px;white-space:pre-wrap;font-size:15px;line-height:1.6;color:#DCE8FF}
+.ok{color:var(--sky);font-weight:700;font-size:14px;margin-left:10px}
+.specs{display:grid;gap:10px;margin-top:22px}
+.specs div{display:grid;grid-template-columns:140px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.specs b{color:var(--mut);font-weight:600}
+footer{padding:28px 0 44px;color:var(--mut);font-size:13px;border-top:1px solid var(--line)}
+/* ===== animação dos elementos do carrossel ===== */
+#stage .a{opacity:0;transform:translateY(46px);transition:opacity .7s cubic-bezier(.2,.8,.2,1) var(--d),transform .8s cubic-bezier(.2,.8,.2,1) var(--d)}
+#stage .a.h{transform:translateX(-90px) skewX(-12deg)}
+#stage .a.photo,#stage .a.pshadow,#stage .a.pshadow2{transform:translateX(120px);clip-path:polygon(7% 0,7% 0,0 100%,0 100%)}
+#stage .a.photo.in,#stage .a.pshadow.in,#stage .a.pshadow2.in{clip-path:polygon(7% 0,100% 0,93% 100%,0 100%);transition:opacity .5s var(--d),transform .9s cubic-bezier(.2,.8,.2,1) var(--d),clip-path 1s cubic-bezier(.7,0,.2,1) var(--d)}
+#stage .photo img{transform:scale(1.18);transition:transform 6s cubic-bezier(.2,.6,.3,1) var(--d)}
+#stage .photo.in img{transform:scale(1.02)}
+#stage .a.card{transform:translateY(60px) scale(.9)}
+#stage .a.badge{transform:translateX(-80px)}
+#stage .a.van{transform:translateX(220px)}
+#stage .a.in{opacity:1;transform:none}
+#stage .van.in{animation:bob 3.2s ease-in-out 1.2s infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+#stage .flow{stroke-dasharray:18 14;animation:flow 1.1s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-32}}
+#stage .pulse{animation:pulse 2.4s linear infinite}
+@keyframes pulse{from{stroke-dashoffset:9200}to{stroke-dashoffset:0}}
+#stage .node{transform-box:fill-box;transform-origin:center;animation:node 2s ease-in-out infinite}
+@keyframes node{50%{transform:scale(1.45);opacity:.6}}
+#stage .shine{position:relative;overflow:hidden}
+#stage .shine::after{content:"";position:absolute;top:0;bottom:0;width:120px;left:-160px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);animation:shine 3s ease-in-out infinite}
+@keyframes shine{60%,100%{left:110%}}
+#stage .shine svg{animation:nudge 1.2s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(8px)}}
+#stage .num.in{animation:glow 3s ease-in-out infinite}
+@keyframes glow{50%{-webkit-text-stroke-color:rgba(59,180,255,.5)}}
+@media(prefers-reduced-motion:reduce){#stage *{animation:none!important;transition:none!important}#stage .a{opacity:1!important;transform:none!important;clip-path:none}.pano .win{transition:none}}
+/* ===== estilos originais dos slides (escopo #stage) ===== */
+#stage{--navy:#061433;--navy2:#0A1F52;--royal:#1D4ED8;--xblue:#2350C8;--sky:#3BB4FF;--ice:#E8F3FF}
+#stage, #stage *{margin:0;padding:0;box-sizing:border-box}
+#stage{position:absolute;left:0;top:0;transform-origin:0 0;width:7560px;height:1350px;font-family:Montserrat,sans-serif;color:#fff;overflow:hidden;
+ background:
+  radial-gradient(900px 700px at 300px 200px, rgba(35,80,200,.45), transparent 70%),
+  radial-gradient(900px 800px at 2700px 1100px, rgba(35,80,200,.35), transparent 70%),
+  radial-gradient(900px 800px at 4900px 200px, rgba(35,80,200,.35), transparent 70%),
+  radial-gradient(900px 800px at 7000px 900px, rgba(35,80,200,.45), transparent 70%),
+  linear-gradient(180deg,#081A45 0%,#061433 55%,#040C24 100%);}
+#stage .abs{position:absolute}
+#stage .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:60px 60px;
+ -webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 75%)}
+#stage .h{font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:-1px;line-height:.95;
+ text-shadow:0 3px 0 #2350C8,0 7px 0 #0E2C7E,0 9px 0 #081A4D,0 22px 40px rgba(0,0,0,.55)}
+#stage .sky{color:var(--sky);text-shadow:0 3px 0 #1D4ED8,0 7px 0 #0E2C7E,0 9px 0 #081A4D,0 0 40px rgba(59,180,255,.45),0 22px 40px rgba(0,0,0,.55)}
+#stage .p{font-weight:600;font-size:40px;line-height:1.3;color:#DCE8FF;text-shadow:0 3px 12px rgba(0,0,0,.5)}
+#stage .p b{color:#fff;font-weight:800}
+#stage .tag{display:inline-flex;align-items:center;gap:14px;padding:14px 28px;border-radius:999px;font-weight:800;font-size:26px;letter-spacing:4px;text-transform:uppercase;
+ background:linear-gradient(90deg,rgba(35,80,200,.55),rgba(35,80,200,.15));border:2px solid rgba(59,180,255,.55);color:#CFE6FF;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+#stage .tag i{width:12px;height:12px;border-radius:50%;background:var(--sky);box-shadow:0 0 14px var(--sky)}
+#stage .chip{display:inline-block;padding:12px 24px;border-radius:12px;font-weight:700;font-size:26px;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.18);margin-right:12px;color:#fff}
+#stage .photo{position:absolute;overflow:hidden;clip-path:polygon(7% 0,100% 0,93% 100%,0 100%)}
+#stage .photo img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.12) contrast(1.06)}
+#stage .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(6,20,51,.55))}
+#stage .pshadow{position:absolute;clip-path:polygon(7% 0,100% 0,93% 100%,0 100%);background:linear-gradient(135deg,#3BB4FF,#1D4ED8)}
+#stage .pshadow2{position:absolute;clip-path:polygon(7% 0,100% 0,93% 100%,0 100%);background:#0A2470}
+#stage .badge{position:absolute;display:flex;align-items:center;gap:22px;padding:22px 40px 22px 30px;background:linear-gradient(90deg,#0A1F52,#13348F);border-left:8px solid var(--sky);
+ clip-path:polygon(0 0,100% 0,95% 100%,0 100%);box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#stage .badge span{font-weight:900;font-style:italic;font-size:46px;text-transform:uppercase;letter-spacing:-.5px;text-shadow:0 3px 0 #1D4ED8,0 6px 14px rgba(0,0,0,.5)}
+#stage .num{font-weight:900;font-style:italic;font-size:300px;line-height:1;color:transparent;-webkit-text-stroke:3px rgba(59,180,255,.22)}
+#stage .pager{position:absolute;bottom:50px;font-weight:700;font-size:22px;letter-spacing:4px;color:rgba(255,255,255,.55)}
+#stage .pager b{color:var(--sky)}
+#stage .card{position:absolute;width:445px;height:345px;border-radius:28px;padding:40px 36px;background:linear-gradient(160deg,rgba(35,80,200,.45),rgba(10,31,82,.92));
+ border:2px solid rgba(59,180,255,.35);box-shadow:0 14px 0 #0A2470,0 30px 50px rgba(0,0,0,.45)}
+#stage .card .ic{width:110px;height:110px;border-radius:26px;background:linear-gradient(135deg,#3BB4FF,#1D4ED8);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 0 #0E2C7E,0 0 30px rgba(59,180,255,.35)}
+#stage .card .t{margin-top:32px;font-weight:900;font-style:italic;text-transform:uppercase;font-size:38px;line-height:1.05;text-shadow:0 3px 0 #1D4ED8,0 8px 18px rgba(0,0,0,.5)}
+#stage .card .t small{display:block;font-size:26px;color:#9FD4FF;font-style:normal;font-weight:700;text-transform:none;margin-bottom:6px;text-shadow:none}
+</style></head><body>
+
+<header class="top"><div class="wrap band">
+ <div class="brand"><img src="img/logo.png" alt="Inovar Service | XCMG"></div>
+ <h1>Treinamento de <span>operadores</span></h1>
+ <p class="lead">Carrossel contínuo para o Instagram: as faixas azuis e a van atravessam os slides, então quem arrasta vê uma imagem só, de ponta a ponta.</p>
+ <div class="meta"><span>7 slides</span><span>1080 × 1350 px</span><span>Mineração · Terraplanagem · Asfalto</span></div>
+
+ <div class="stagewrap">
+  <div>
+   <div class="phone"><div class="screen">
+    <div class="ig"><span class="av"><i></i></span><div>Inovar Service<small>Patrocinado · Pós-venda XCMG</small></div><b>•••</b></div>
+    <div class="vwrap">
+     <div class="count" id="count">1/7</div>
+     <div class="view" id="view" tabindex="0" aria-label="Carrossel, use as setas para navegar">
+      <div class="track" id="track">
+       <div class="snap"></div><div class="snap"></div><div class="snap"></div><div class="snap"></div><div class="snap"></div><div class="snap"></div><div class="snap"></div>
+       <div class="sbox" id="sbox"><div id="stage">
+<div class="grid"></div>
+
+<!-- CONTINUOUS LIVERY STRIPES (run through every slide) -->
+<svg class="abs" style="left:0;top:0" width="7560" height="1350" viewBox="0 0 7560 1350">
+ <defs>
+  <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#2350C8"/><stop offset=".5" stop-color="#1D4ED8"/><stop offset="1" stop-color="#2350C8"/></linearGradient>
+  <filter id="glow"><feGaussianBlur stdDeviation="8"/></filter>
+ </defs>
+ <!-- big chevron band like the van livery -->
+ <path d="M-50 1180 L900 1180 L1500 560 L2160 560 L2500 330 L5200 330 L5600 1010 L7000 1010 L7300 700 L7700 700" fill="none" stroke="#2350C8" stroke-opacity=".28" stroke-width="150" stroke-linejoin="round"/>
+ <path d="M-50 1180 L900 1180 L1500 560 L2160 560 L2500 330 L5200 330 L5600 1010 L7000 1010 L7300 700 L7700 700" fill="none" stroke="#3BB4FF" stroke-width="6" filter="url(#glow)" opacity=".9"/>
+ <path d="M-50 1180 L900 1180 L1500 560 L2160 560 L2500 330 L5200 330 L5600 1010 L7000 1010 L7300 700 L7700 700" fill="none" stroke="#9FDBFF" stroke-width="4"/>
+ <path d="M-50 1250 L960 1250 L1560 630 L2200 630 L2540 400 L5160 400 L5560 1080 L7040 1080 L7340 770 L7700 770" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="3" stroke-dasharray="18 14"/>
+ <!-- nodes at sector slides -->
+ <g fill="#061433" stroke="#3BB4FF" stroke-width="6">
+  <circle cx="2700" cy="330" r="18"/><circle cx="3780" cy="330" r="18"/><circle cx="4860" cy="330" r="18"/>
+ </g>
+ <g fill="#3BB4FF"><circle cx="2700" cy="330" r="7"/><circle cx="3780" cy="330" r="7"/><circle cx="4860" cy="330" r="7"/></g>
+</svg>
+
+<!-- ============ SLIDE 1 ============ -->
+<div class="abs" style="left:0;top:0;width:820px;height:250px;background:linear-gradient(180deg,#fff,#E9F0FA);clip-path:polygon(0 0,100% 0,88% 100%,0 100%);box-shadow:0 10px 40px rgba(0,0,0,.4)"></div>
+<div class="abs" style="left:0;top:250px;width:740px;height:10px;background:linear-gradient(90deg,#2350C8,#3BB4FF);clip-path:polygon(0 0,100% 0,99% 100%,0 100%)"></div>
+<img class="abs" src="img/logo.png" style="left:46px;top:36px;width:640px">
+<div class="abs h" style="left:70px;top:340px;font-size:112px">Treinamento</div>
+<div class="abs h sky" style="left:70px;top:455px;font-size:112px">de</div>
+<div class="abs h sky" style="left:70px;top:570px;font-size:112px">operadores</div>
+<div class="abs" style="left:74px;top:715px;width:170px;height:8px;background:var(--sky);border-radius:4px;box-shadow:0 0 18px var(--sky)"></div>
+
+<!-- van straddling slide 1 -> 2 -->
+<div class="abs" style="left:600px;top:640px;width:1240px;height:809px;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 24%,#000 80%,transparent 100%)"><div style="width:100%;height:100%;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 22%,#000 78%,transparent 96%)">
+ <img src="img/van.jpg" style="width:100%;height:100%;object-fit:cover;filter:saturate(1.1) contrast(1.05)">
+</div></div>
+
+<div class="abs" style="left:70px;top:1150px;display:flex;align-items:center;gap:18px;padding:20px 34px;border-radius:999px;background:linear-gradient(90deg,#3BB4FF,#1D4ED8);font-weight:900;font-style:italic;font-size:30px;letter-spacing:1px;box-shadow:0 7px 0 #0A2470,0 18px 30px rgba(0,0,0,.45)">ARRASTE PARA O LADO
+ <svg width="40" height="28" viewBox="0 0 40 28"><path d="M2 14h32M22 3l12 11-12 11" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="pager" style="left:830px;">01<b> / 07</b></div>
+
+<!-- ============ SLIDE 2 ============ -->
+<div class="abs" style="left:1160px;top:110px;width:920px">
+ <div class="tag"><i></i>Pós-venda · XCMG</div>
+ <div class="p" style="margin-top:44px;font-size:52px;line-height:1.22;color:#fff;font-weight:800">Qualifique sua equipe para operar <span style="color:var(--sky)">máquinas e caminhões</span> com mais:</div>
+</div>
+<div class="abs" style="left:1165px;top:450px;display:flex;flex-direction:column;gap:14px;align-items:flex-start">
+ <div class="h" style="font-size:66px">Segurança</div>
+ <div class="h sky" style="font-size:66px">Produtividade</div>
+ <div class="h" style="font-size:66px">Eficiência</div>
+</div>
+<div class="pager" style="left:1990px;">02<b> / 07</b></div>
+
+<!-- ============ SLIDE 3 · MINERAÇÃO ============ -->
+<div class="abs num" style="left:2850px;top:20px">01</div>
+<div class="abs" style="left:2240px;top:100px"><div class="tag"><i></i>Setor 01</div></div>
+<div class="abs h" style="left:2235px;top:390px;font-size:124px">Mineração</div>
+<div class="pshadow2" style="left:2264px;top:574px;width:960px;height:520px"></div>
+<div class="pshadow" style="left:2252px;top:562px;width:960px;height:520px"></div>
+<div class="photo" style="left:2240px;top:550px;width:960px;height:520px"><img src="img/exc.jpg" style="object-position:40% 60%"></div>
+<div class="badge" style="left:2200px;top:1015px">
+ <svg width="58" height="58" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 54 38 26M26 54 54 26"/><path d="M28 10c10-2 20 2 26 10-8-4-16-4-22 0z"/><path d="M8 20c6-8 16-12 26-10-6 4-8 10-6 16z"/></svg>
+ <span>Mineração</span></div>
+<div class="abs p" style="left:2240px;top:1140px;width:960px;font-size:33px">Escavadeiras e caminhões operando com <b>precisão e segurança</b> em ambientes severos.</div>
+<div class="pager" style="left:3070px;">03<b> / 07</b></div>
+
+<!-- ============ SLIDE 4 · TERRAPLANAGEM ============ -->
+<div class="abs num" style="left:3930px;top:20px">02</div>
+<div class="abs" style="left:3320px;top:100px"><div class="tag"><i></i>Setor 02</div></div>
+<div class="abs h" style="left:3315px;top:400px;font-size:100px">Terraplanagem</div>
+<div class="pshadow2" style="left:3344px;top:574px;width:960px;height:520px"></div>
+<div class="pshadow" style="left:3332px;top:562px;width:960px;height:520px"></div>
+<div class="photo" style="left:3320px;top:550px;width:960px;height:520px"><img src="img/loader.jpg" style="object-position:55% 55%"></div>
+<div class="badge" style="left:3280px;top:1015px">
+ <svg width="62" height="58" viewBox="0 0 70 60" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="20" y="8" width="20" height="18" rx="2"/><path d="M12 26h36v14H12z"/><rect x="10" y="42" width="42" height="12" rx="6"/><path d="M48 32l12-4v20l-8 2"/></svg>
+ <span>Terraplanagem</span></div>
+<div class="abs p" style="left:3320px;top:1140px;width:960px;font-size:33px">Pás carregadeiras e movimentação de terra com <b>mais rendimento por hora</b>.</div>
+<div class="pager" style="left:4150px;">04<b> / 07</b></div>
+
+<!-- ============ SLIDE 5 · ASFALTO ============ -->
+<div class="abs num" style="left:5010px;top:20px">03</div>
+<div class="abs" style="left:4400px;top:100px"><div class="tag"><i></i>Setor 03</div></div>
+<div class="abs h" style="left:4395px;top:390px;font-size:124px">Asfalto</div>
+<div class="pshadow2" style="left:4424px;top:574px;width:960px;height:520px"></div>
+<div class="pshadow" style="left:4412px;top:562px;width:960px;height:520px"></div>
+<div class="photo" style="left:4400px;top:550px;width:960px;height:520px"><img src="img/roller.jpg" style="object-position:45% 55%"></div>
+<div class="badge" style="left:4360px;top:1015px">
+ <svg width="58" height="58" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M20 6 8 58M44 6l12 52M32 8v8M32 26v10M32 46v10"/></svg>
+ <span>Setor de Asfalto</span></div>
+<div class="abs p" style="left:4400px;top:1140px;width:960px;font-size:33px">Rolos compactadores e pavimentação com <b>acabamento de qualidade</b> e menos retrabalho.</div>
+<div class="pager" style="left:5230px;">05<b> / 07</b></div>
+
+<!-- ============ SLIDE 6 · BENEFÍCIOS ============ -->
+<div class="abs" style="left:5480px;top:100px"><div class="tag"><i></i>Resultados</div></div>
+<div class="abs h" style="left:5475px;top:210px;font-size:84px;line-height:1.02">O que sua<br><span class="sky">empresa ganha</span></div>
+<div class="card" style="left:5480px;top:470px"><div class="ic"><svg width="62" height="62" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M32 5 54 13v18c0 14-10 23-22 28C20 54 10 45 10 31V13z"/><path d="M21 32l8 8 15-16"/></svg></div>
+ <div class="t"><small>Mais</small>Segurança na operação</div></div>
+<div class="card" style="left:6000px;top:470px"><div class="ic"><svg width="62" height="62" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 54V40M24 54V32M38 54V24M52 54V12"/><path d="M8 30 24 18l12 6L54 8"/><path d="M44 8h10v10"/></svg></div>
+ <div class="t"><small>Maior</small>Produtividade</div></div>
+<div class="card" style="left:5480px;top:870px"><div class="ic"><svg width="62" height="62" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="5"><ellipse cx="26" cy="16" rx="16" ry="6"/><path d="M10 16v10c0 3 7 6 16 6s16-3 16-6V16M10 26v10c0 3 7 6 16 6M10 36v10c0 3 7 6 16 6"/><ellipse cx="42" cy="40" rx="14" ry="5"/><path d="M28 40v10c0 3 6 5 14 5s14-2 14-5V40"/></svg></div>
+ <div class="t"><small>Redução de</small>Custos operacionais</div></div>
+<div class="card" style="left:6000px;top:870px"><div class="ic"><svg width="66" height="62" viewBox="0 0 70 64" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M12 44c0-16 10-28 23-28s23 12 23 28"/><path d="M28 16V10h14v6M35 10v18"/><rect x="5" y="44" width="60" height="9" rx="4"/></svg></div>
+ <div class="t"><small>Mais</small>Desempenho da equipe</div></div>
+<div class="pager" style="left:6310px;">06<b> / 07</b></div>
+
+<!-- ============ SLIDE 7 · CTA ============ -->
+<div class="abs" style="left:6560px;top:100px"><div class="tag"><i></i>Orçamento sob medida</div></div>
+<div class="abs" style="left:6560px;top:240px;width:140px;height:160px;border-radius:24px;background:linear-gradient(135deg,#3BB4FF,#1D4ED8);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 0 #0A2470,0 0 40px rgba(59,180,255,.4)">
+ <svg width="84" height="100" viewBox="0 0 60 72" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="9" width="50" height="60" rx="6"/><rect x="19" y="3" width="22" height="12" rx="3"/><path d="M14 31l4 4 7-8M14 49l4 4 7-8M32 32h14M32 50h14"/></svg></div>
+<div class="abs h" style="left:6555px;top:450px;font-size:118px;line-height:.98">Venha<br>fazer seu<br><span class="sky">orçamento!</span></div>
+<div class="abs" style="left:6562px;top:840px;width:8px;height:150px;background:var(--sky);border-radius:4px;box-shadow:0 0 16px var(--sky)"></div>
+<div class="abs p" style="left:6600px;top:835px;width:860px;font-size:38px">Qualificações <b>personalizadas para a realidade da sua operação</b>, com foco em economia e desempenho.</div>
+<div class="abs" style="left:6560px;top:1045px;display:flex;align-items:center;gap:18px;padding:24px 40px;border-radius:999px;background:linear-gradient(90deg,#3BB4FF,#1D4ED8);font-weight:900;font-style:italic;font-size:34px;box-shadow:0 8px 0 #0A2470,0 20px 34px rgba(0,0,0,.45)">FALE COM A GENTE NO DIRECT
+ <svg width="40" height="28" viewBox="0 0 40 28"><path d="M2 14h32M22 3l12 11-12 11" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="abs" style="left:6950px;top:1185px;width:610px;height:165px;background:linear-gradient(180deg,#fff,#E9F0FA);clip-path:polygon(12% 0,100% 0,100% 100%,0 100%);box-shadow:0 -10px 40px rgba(0,0,0,.4)"></div>
+<img class="abs" src="img/logo.png" style="left:7085px;top:1196px;width:440px">
+<div class="pager" style="left:6560px;bottom:44px">07<b> / 07</b></div>
+</div></div>
+      </div>
+     </div>
+    </div>
+    <div class="prog"><i id="prog"></i></div>
+    <div class="bar"><div class="dots" id="dots"></div></div>
+   </div></div>
+   <div class="ctrl">
+    <button class="btn" id="prev" aria-label="Slide anterior">←</button>
+    <button class="btn pri" id="play" aria-pressed="true">❚❚ Pausar</button>
+    <button class="btn" id="next" aria-label="Próximo slide">→</button>
+   </div>
+  </div>
+  <div class="side">
+   <h2>Roteiro do <span>carrossel</span></h2>
+   <ul class="list" id="list"></ul>
+  </div>
+ </div>
+</div></header>
+
+<section class="band"><div class="wrap">
+ <h2>Vista <span>panorâmica</span></h2>
+ <p class="lead">Os 7 slides lado a lado, como foram desenhados: uma tela única de 7560 × 1350 px cortada em 7 partes. O quadro azul acompanha o slide do celular; toque em qualquer parte para ir até ela.</p>
+ <div class="pano" id="pano" tabindex="0" role="button" aria-label="Ir para o slide tocado"><img src="slides/panorama.jpg" alt="Panorâmica dos 7 slides"><div class="seams"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="win" id="win"></div></div>
+ <p class="hint">As linhas tracejadas marcam onde cada slide é cortado.</p>
+</div></section>
+
+<section class="band" style="background:linear-gradient(180deg,#061433,#040C24)"><div class="wrap">
+ <h2>Slides <span>prontos</span></h2>
+ <p class="lead">Imagens finais em 1080 × 1350. Abra cada uma e salve (no celular, toque e segure). Poste na ordem de 1 a 7 para a emenda funcionar.</p>
+ <div class="grid7" id="grid"></div>
+</div></section>
+
+<section class="band"><div class="wrap cap">
+ <div>
+  <h2>Legenda <span>sugerida</span></h2>
+  <p class="lead">Texto pronto para colar no post. Ajuste o contato antes de publicar.</p>
+  <div class="specs">
+   <div><b>Formato</b><span>Carrossel, retrato 4:5</span></div>
+   <div><b>Tamanho</b><span>1080 × 1350 px, 7 imagens</span></div>
+   <div><b>Fonte</b><span>Montserrat Black itálico</span></div>
+   <div><b>Cores</b><span>Azul-marinho #061433 · Azul XCMG #2350C8 · Azul-céu #3BB4FF</span></div>
+  </div>
+ </div>
+ <div>
+  <div class="capbox" id="cap">Sua equipe operando com mais segurança, produtividade e eficiência.
+
+A Inovar Service | XCMG oferece treinamento de operadores de máquinas e caminhões para três setores:
+• Mineração
+• Terraplanagem
+• Asfalto
+
+O que sua empresa ganha:
+✔ Mais segurança na operação
+✔ Maior produtividade
+✔ Redução de custos operacionais
+✔ Mais desempenho da equipe
+
+Qualificações personalizadas para a realidade da sua operação, com foco em economia e desempenho.
+
+Venha fazer seu orçamento! Chame no Direct.
+
+#InovarService #XCMG #TreinamentoDeOperadores #Mineração #Terraplanagem #Asfalto #MáquinasPesadas #PósVenda</div>
+  <div class="ctrl" style="justify-content:flex-start"><button class="btn pri" id="copy">Copiar legenda</button><span class="ok" id="ok" role="status"></span></div>
+ </div>
+</div></section>
+
+<footer><div class="wrap">Inovar Service | XCMG · Pós-venda, suporte técnico e treinamentos</div></footer>
+
+<script>
+{
+const N=7,SL=[
+ ['Capa','Logo, título “Treinamento de operadores” e a van MasterDrive entrando pelo lado.'],
+ ['Proposta','Qualifique sua equipe: segurança, produtividade e eficiência. A van termina aqui.'],
+ ['Mineração','Escavadeira XCMG, setor 01.'],
+ ['Terraplanagem','Pá carregadeira XCMG, setor 02.'],
+ ['Asfalto','Rolo compactador XCMG, setor 03.'],
+ ['Benefícios','Segurança, produtividade, redução de custos e desempenho da equipe.'],
+ ['Orçamento','“Venha fazer seu orçamento!” e chamada para o Direct.']];
+const view=document.getElementById('view'),stage=document.getElementById('stage'),sbox=document.getElementById('sbox');
+const list=document.getElementById('list'),dots=document.getElementById('dots'),grid=document.getElementById('grid');
+list.innerHTML=SL.map((s,i)=>`<li><button data-i="${i}"><span class="n">${i+1}</span><div><strong>${s[0]}</strong><span>${s[1]}</span></div></button></li>`).join('');
+dots.innerHTML=SL.map(()=>'<i></i>').join('');
+grid.innerHTML=SL.map((s,i)=>`<a href="slides/slide-0${i+1}.jpg" target="_blank" rel="noopener"><img src="slides/slide-0${i+1}.jpg" alt="Slide ${i+1}: ${s[0]}" loading="lazy"><span>${i+1} · ${s[0]}</span></a>`).join('');
+
+/* prepara elementos animáveis */
+const items=[];let order=[0,0,0,0,0,0,0];
+for(const el of stage.children){
+ if(el.tagName==='svg'||el.classList.contains('grid'))continue;
+ const l=el.offsetLeft,w=el.offsetWidth,t=el.offsetTop;
+ const a=Math.max(0,Math.floor(l/1080)),b=Math.min(N-1,Math.floor((l+w-1)/1080));
+ const s=Math.min(a,N-1);el.classList.add('a');
+ el.style.setProperty('--d',(0.08+0.11*order[s]++ + Math.min(t,1300)/9000).toFixed(2)+'s');
+ items.push({el,a,b});
+}
+/* animações contínuas na faixa */
+const svg=stage.querySelector('svg');
+if(svg){const ps=svg.querySelectorAll('path');ps[3]&&ps[3].classList.add('flow');
+ if(ps[2]){const c=ps[2].cloneNode();c.setAttribute('stroke','#fff');c.setAttribute('stroke-width','8');c.setAttribute('stroke-dasharray','260 8940');c.classList.add('pulse');c.setAttribute('filter','url(#glow)');svg.appendChild(c);const c2=c.cloneNode();c2.removeAttribute('filter');c2.setAttribute('stroke-width','4');svg.appendChild(c2);}
+ svg.querySelectorAll('g circle').forEach(c=>c.classList.add('node'));}
+stage.querySelectorAll('div[style*="999px"]').forEach(b=>{if(b.querySelector('svg'))b.classList.add('shine')});
+const van=[...stage.children].find(e=>e.querySelector&&e.querySelector('img[src*="van"]'));van&&van.classList.add('van');
+
+/* escala */
+const fit=()=>{const s=view.clientWidth/1080;stage.style.transform=`scale(${s})`;sbox.style.width=7560*s+'px';sbox.style.height=1350*s+'px'};
+const ro=new ResizeObserver(()=>{fit();go(cur,'instant')});ro.observe(view);fit();
+
+let cur=-1,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,t0=performance.now();const DUR=4800;
+const win=document.getElementById('win'),cnt=document.getElementById('count'),prog=document.getElementById('prog');
+function set(i){if(i===cur)return;cur=i;
+ for(const it of items)it.el.classList.toggle('in',i>=it.a&&i<=it.b);
+ list.querySelectorAll('button').forEach((b,k)=>b.classList.toggle('on',k===i));
+ dots.querySelectorAll('i').forEach((d,k)=>d.classList.toggle('on',k===i));
+ win.style.left=(i*100/7)+'%';cnt.textContent=(i+1)+'/7';t0=performance.now();}
+function go(i,beh){i=(i+N)%N;view.scrollTo({left:i*view.clientWidth,behavior:beh||'smooth'});set(i)}
+let st;view.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>set(Math.round(view.scrollLeft/view.clientWidth)),90)},{passive:true});
+const pause=()=>{playing=false;pb()};
+const pb=()=>{const b=document.getElementById('play');b.textContent=playing?'❚❚ Pausar':'▶ Tocar';b.setAttribute('aria-pressed',playing)};
+document.getElementById('prev').onclick=()=>{pause();go(cur-1)};
+document.getElementById('next').onclick=()=>{pause();go(cur+1)};
+document.getElementById('play').onclick=()=>{playing=!playing;t0=performance.now();pb()};
+view.addEventListener('pointerdown',pause);view.addEventListener('wheel',pause,{passive:true});
+view.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();pause();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();pause();go(cur-1)}});
+list.addEventListener('click',e=>{const b=e.target.closest('button');if(b){pause();go(+b.dataset.i)}});
+const pano=document.getElementById('pano');
+pano.addEventListener('click',e=>{const r=pano.getBoundingClientRect();pause();go(Math.min(N-1,Math.floor((e.clientX-r.left)/r.width*N)));view.scrollIntoView({behavior:'smooth',block:'center'})});
+pano.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){pause();go(cur+1)}if(e.key==='ArrowLeft'){pause();go(cur-1)}});
+(function tick(now){const p=playing?Math.min(1,(now-t0)/DUR):0;prog.style.transform=`scaleX(${p})`;if(playing&&p>=1)go(cur+1);requestAnimationFrame(tick)})(performance.now());
+document.getElementById('copy').onclick=async()=>{const ok=document.getElementById('ok');try{await navigator.clipboard.writeText(document.getElementById('cap').textContent);ok.textContent='Legenda copiada.'}catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById('cap'));const s=getSelection();s.removeAllRanges();s.addRange(r);ok.textContent='Texto selecionado: copie com Ctrl+C ou toque em Copiar.'}};
+pb();requestAnimationFrame(()=>set(0));
+}
+</script>
+</body></html>
