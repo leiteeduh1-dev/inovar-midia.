@@ -86,6 +86,20 @@ legend{font-weight:800;margin-bottom:10px}
 .opt span small{color:#3b4a78;font-size:13px}
 .opt input:checked+span{border-color:#1d4fc4;background:#dbe6ff;box-shadow:inset 0 0 0 1px #1d4fc4}
 .opt input:focus-visible+span{outline:3px solid #35d3ff;outline-offset:2px}
+.calc{align-items:start}
+.items{display:grid;gap:8px;margin-bottom:22px}
+.it{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:12px;align-items:center;border:1.5px solid #cfdcff;border-radius:14px;padding:12px 14px;background:#fff;cursor:pointer;min-height:44px}
+.it input{width:20px;height:20px;accent-color:#1d4fc4;margin:0}
+.it small{display:block;color:#3b4a78;font-size:13px}
+.it b.p{white-space:nowrap;font-variant-numeric:tabular-nums}
+.it:has(input:checked){border-color:#1d4fc4;background:#eef3ff}
+.pre{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.pre button{font:inherit;font-weight:800;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #1d4fc4;background:#fff;color:#1d4fc4;cursor:pointer}
+.pre button.on{background:#1d4fc4;color:#fff}
+.pre button:focus-visible{outline:3px solid #35d3ff;outline-offset:2px}
+.prod{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;background:#06123d;color:#fff;border-radius:16px;padding:16px 20px;margin:0 0 22px}
+.prod b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:24px;color:#35d3ff}
+@media(min-width:821px){.res.st{position:sticky;top:76px}}
 .res{background:#06123d;color:#fff;border-radius:20px;padding:24px;display:grid;gap:14px;align-content:start}
 .res .row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid rgba(255,255,255,.14);padding-bottom:10px}
 .res .row b{white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -144,7 +158,7 @@ footer{background:#030a28;color:var(--mut);font-size:14px}
       <span class="pill"><svg><use href="#bolt"/></svg>Grupo Inovar Service · proposta</span>
       <h1 class="name">Carga Total</h1>
       <p class="tag">O podcast do Grupo Inovar: máquina, oficina e quem bota a obra pra andar.</p>
-      <p class="ask">Proposta para investir num videocast próprio, gravado em vídeo e cortado em reels. Esta página reúne nome, logo, formato, pautas, custo estimado e exemplos de outras empresas, para a gente analisar e decidir junto.</p>
+      <p class="ask">Proposta para investir num videocast próprio, gravado em vídeo e cortado em reels. A produção, gravação e edição ficam com o Edu, da equipe de mídia; o investimento é só em equipamento e sistemas. Aqui estão nome, logo, formato, pautas, custos e exemplos de outras empresas para a gente analisar junto.</p>
     </div>
     <svg class="logo" id="heroLogo" viewBox="0 0 400 400" role="img" aria-label="Logo Carga Total: microfone com raio dentro de um anel de bateria cheio"></svg>
   </div>
@@ -204,7 +218,7 @@ footer{background:#030a28;color:var(--mut);font-size:14px}
     <div class="card"><h3>Como é o episódio</h3><p class="mut">Videocast de 30 a 40 minutos, gravado com 2 câmeras na sede ou na oficina, com máquina ao fundo. Um apresentador fixo da Inovar e um convidado. Publicação a cada 15 dias no YouTube e no Spotify.</p></div>
     <div class="card"><h3>Quem a gente chama</h3><p class="mut">Clientes que tiveram ganho com a manutenção, técnicos e mecânicos da casa, operadores com muitos anos de máquina, fornecedores de peças e lubrificantes, gestores de frota.</p></div>
     <div class="card"><h3>Roteiro de cada gravação</h3><p class="mut">Abertura com o Volt (30 s), conversa principal em 3 blocos, quadro "Verdade ou Mito", causo de campo, Dica do Volt e chamada para orçamento no WhatsApp.</p></div>
-    <div class="card"><h3>Depois da gravação</h3><p class="mut">Episódio completo editado, capa com a logo, 6 a 10 cortes verticais com legenda, 1 carrossel com os pontos principais e trechos para stories.</p></div>
+    <div class="card"><h3>Depois da gravação</h3><p class="mut">O Edu entrega o episódio completo editado, capa com a logo, 6 a 10 cortes verticais com legenda, 1 carrossel com os pontos principais e trechos para stories.</p></div>
   </div>
 </div></section>
 
@@ -223,46 +237,28 @@ footer{background:#030a28;color:var(--mut);font-size:14px}
 </div></section>
 
 <section class="band alt" id="investimento"><div class="in">
-  <h2>Quanto custa: simule o investimento</h2>
-  <p class="mut">Escolha o tipo de estrutura, quem edita e o ritmo. Os valores são estimativas de mercado em reais, para comparar caminhos. Antes de decidir, vale pedir 2 ou 3 orçamentos.</p>
+  <h2>Investimento: só equipamento e sistemas</h2>
+  <p class="mut">A produção é feita em casa, sem estúdio alugado e sem editor de fora. O investimento é a compra do equipamento, feita uma vez, e a assinatura de alguns sistemas por mês. Escolha um kit ou marque item por item.</p>
+  <div class="prod"><b>Edu</b><span>Produção, gravação, edição, cortes e publicação. Já é da equipe de mídia: <strong>R$ 0 de custo extra com pessoal</strong>.</span></div>
   <div class="calc">
-    <form id="f">
-      <fieldset><legend>Estrutura de gravação</legend><div class="opt">
-        <label><input type="radio" name="kit" value="enxuto" checked><span><b>Enxuto</b><small>celular bom, 2 lapelas, luz e tripé</small></span></label>
-        <label><input type="radio" name="kit" value="proprio"><span><b>Estúdio próprio</b><small>2 câmeras, 2 microfones, mesa, luz e cenário</small></span></label>
-        <label><input type="radio" name="kit" value="alugado"><span><b>Estúdio alugado</b><small>paga por gravação, sem compra</small></span></label>
-      </div></fieldset>
-      <fieldset><legend>Edição</legend><div class="opt">
-        <label><input type="radio" name="ed" value="interna" checked><span><b>Equipe interna</b><small>mídia da Inovar edita</small></span></label>
-        <label><input type="radio" name="ed" value="fora"><span><b>Editor freelancer</b><small>episódio + cortes</small></span></label>
-      </div></fieldset>
-      <fieldset><legend>Episódios por mês</legend><div class="opt">
-        <label><input type="radio" name="ep" value="2" checked><span><b>2 por mês</b><small>quinzenal</small></span></label>
-        <label><input type="radio" name="ep" value="4"><span><b>4 por mês</b><small>semanal</small></span></label>
-      </div></fieldset>
-    </form>
-    <div class="res" aria-live="polite">
-      <div><span class="mut">Total nos primeiros 6 meses</span><div class="big" id="tot">R$ 0</div></div>
-      <div class="row"><span>Compra de equipamento</span><b id="setup"></b></div>
-      <div class="row"><span>Custo mensal</span><b id="mes"></b></div>
-      <div class="row"><span>Episódios em 6 meses</span><b id="neps"></b></div>
-      <div class="row"><span>Cortes para redes em 6 meses</span><b id="ncut"></b></div>
-      <div class="row"><span>Custo por episódio no período</span><b id="per"></b></div>
-      <p class="note" style="margin:0">O mensal inclui hospedagem, café e lanche para convidados e trilha licenciada.</p>
+    <div>
+      <div class="pre" id="pre"><button type="button" data-k="ess" class="on">Kit essencial</button><button type="button" data-k="comp">Kit completo</button></div>
+      <h3>Equipamentos</h3>
+      <div class="items" id="eq"></div>
+      <h3>Sistemas</h3>
+      <div class="items" id="sys"></div>
+    </div>
+    <div class="res st" aria-live="polite">
+      <div><span class="mut">Investimento no 1º semestre</span><div class="big" id="tot">R$ 0</div></div>
+      <div class="row"><span>Equipamento (compra única)</span><b id="eqt"></b></div>
+      <div class="row"><span>Sistemas por mês</span><b id="syt"></b></div>
+      <div class="row"><span>Total no 1º ano</span><b id="y1"></b></div>
+      <div class="row"><span>Equipe de produção (Edu)</span><b>R$ 0 extra</b></div>
+      <div class="row"><span>Custo por episódio no 1º ano (24 episódios)</span><b id="per"></b></div>
+      <p class="note" style="margin:0">Depois do 1º ano sobra só a mensalidade dos sistemas. O kit essencial usa os celulares que já temos como câmeras; o completo põe uma câmera 4K na frente e o celular vira a 2ª câmera.</p>
     </div>
   </div>
-  <h3 style="margin-top:32px">De onde vêm os números</h3>
-  <div class="scroll"><table>
-    <thead><tr><th>Item</th><th>O que inclui</th><th class="r">Estimativa</th></tr></thead>
-    <tbody>
-      <tr><td>Kit enxuto</td><td>2 microfones de lapela sem fio, LED com softbox, tripés, cartão de memória (usa celular que já temos)</td><td class="r">R$ 4.500</td></tr>
-      <tr><td>Estúdio próprio</td><td>2 câmeras, 2 microfones dinâmicos com braço, interface ou mesa de áudio, 3 luzes, mesa, painel de fundo com logo</td><td class="r">R$ 22.000</td></tr>
-      <tr><td>Estúdio alugado</td><td>Diária ou turno com operador e câmeras</td><td class="r">R$ 900 por gravação</td></tr>
-      <tr><td>Editor freelancer</td><td>Episódio completo + 8 cortes legendados</td><td class="r">R$ 700 por episódio</td></tr>
-      <tr><td>Custos fixos</td><td>Hospedagem do áudio, trilha, recepção dos convidados</td><td class="r">R$ 250 por mês</td></tr>
-    </tbody>
-  </table></div>
-  <p class="note">Valores aproximados de referência, sem cotação formal. Cortes estimados em 8 por episódio.</p>
+  <p class="note">Preços aproximados de mercado em reais, sem cotação formal. Os modelos citados são exemplos da categoria; vale cotar 2 ou 3 lojas antes de comprar.</p>
 </div></section>
 
 <section class="band" id="exemplos"><div class="in">
@@ -274,14 +270,14 @@ footer{background:#030a28;color:var(--mut);font-size:14px}
 <section class="band" id="plano" style="background:var(--bg2)"><div class="in">
   <h2>Plano de 90 dias</h2>
   <div class="road">
-    <div><span class="mut">Mês 1</span><b>Montar</b><ul><li>Aprovar nome e logo</li><li>Comprar ou reservar estrutura</li><li>Definir apresentador</li><li>Gravar episódio piloto</li></ul></div>
+    <div><span class="mut">Mês 1</span><b>Montar</b><ul><li>Aprovar nome e logo</li><li>Comprar equipamento e assinar sistemas</li><li>Definir apresentador</li><li>Gravar episódio piloto</li></ul></div>
     <div><span class="mut">Mês 2</span><b>Lançar</b><ul><li>Teaser com o Volt nas redes</li><li>Publicar ep. 01 e 02</li><li>Postar cortes 3x por semana</li><li>Convidar primeiro cliente</li></ul></div>
     <div><span class="mut">Mês 3</span><b>Medir</b><ul><li>Visualizações e retenção no YouTube</li><li>Alcance dos cortes</li><li>Contatos no WhatsApp vindos do podcast</li><li>Decidir se continua ou ajusta</li></ul></div>
   </div>
   <h3 style="margin-top:36px">O que precisamos decidir</h3>
   <ol class="steps">
     <li><div><b>Nome:</b> Carga Total ou uma das alternativas.</div></li>
-    <li><div><b>Estrutura:</b> começar enxuto e crescer, ou montar estúdio próprio de uma vez.</div></li>
+    <li><div><b>Equipamento:</b> kit essencial para começar já, ou kit completo de uma vez.</div></li>
     <li><div><b>Apresentador:</b> quem da Inovar fica à frente do microfone.</div></li>
     <li><div><b>Data do piloto:</b> sugestão de gravar ainda em janeiro.</div></li>
   </ol>
@@ -299,26 +295,47 @@ footer{background:#030a28;color:var(--mut);font-size:14px}
   document.getElementById('heroLogo').innerHTML = '<use href="#mark"/>';
 
   // simulador
-  const KIT = {enxuto:{setup:4500,rec:0},proprio:{setup:22000,rec:0},alugado:{setup:0,rec:900}};
-  const ED = {interna:0,fora:700};
-  const FIX = 250, CUT = 8, MESES = 6;
   const brl = v => 'R$ ' + Math.round(v).toLocaleString('pt-BR');
-  const f = document.getElementById('f');
   const $ = id => document.getElementById(id);
+  const EQ = [
+    {id:'lap',n:'2 microfones de lapela sem fio',d:'tipo Hollyland Lark ou Rode Wireless GO, gravam até na oficina',p:1800,k:['ess','comp']},
+    {id:'din',n:'2 microfones dinâmicos com braço articulado',d:'som de rádio na mesa, tipo Shure MV7+ ou Rode PodMic',p:3200,k:['comp']},
+    {id:'int',n:'Mesa de áudio de 2 canais',d:'liga os microfones de mesa e grava direto, tipo Rodecaster Duo',p:3800,k:['comp']},
+    {id:'fone',n:'2 fones de retorno',d:'para acompanhar o áudio durante a gravação',p:500,k:['ess','comp']},
+    {id:'cam',n:'Câmera 4K com lente',d:'câmera principal, tipo Sony ZV-E10 II ou Canon R50',p:6500,k:['comp']},
+    {id:'tri',n:'2 tripés com suporte para celular',d:'para gravar com os celulares que já temos',p:450,k:['ess','comp']},
+    {id:'luz',n:'2 luzes LED com softbox',d:'luz suave no rosto, sem sombra',p:1100,k:['ess','comp']},
+    {id:'fundo',n:'Cenário Carga Total',d:'painel de fundo com a logo e fita LED ciano',p:1200,k:['comp']},
+    {id:'arm',n:'SSD externo de 1 TB e cartões de memória',d:'guardar os arquivos brutos e os episódios',p:900,k:['ess','comp']},
+    {id:'pc',n:'Computador para edição',d:'só se o atual não aguentar editar vídeo em 4K',p:7500,k:[]}
+  ];
+  const SYS = [
+    {id:'pr',n:'Adobe Premiere Pro',d:'edição do episódio completo (alternativa gratuita: DaVinci Resolve)',p:120,k:['comp']},
+    {id:'cc',n:'CapCut Pro',d:'cortes verticais com legenda automática',p:55,k:['ess','comp']},
+    {id:'cv',n:'Canva Pro',d:'capas dos episódios e thumbnails do YouTube',p:35,k:['ess','comp']},
+    {id:'tr',n:'Trilhas licenciadas',d:'abertura e fundo sem problema de direitos, tipo Epidemic Sound',p:70,k:['ess','comp']},
+    {id:'hs',n:'Spotify for Creators e YouTube',d:'hospedagem e distribuição dos episódios',p:0,k:['ess','comp']}
+  ];
+  const row = (i, m) => `<label class="it" for="i-${i.id}"><input type="checkbox" id="i-${i.id}"><span>${i.n}<small>${i.d}</small></span><b class="p">${i.p ? brl(i.p) + (m ? '/mês' : '') : 'grátis'}</b></label>`;
+  $('eq').innerHTML = EQ.map(i => row(i, false)).join('');
+  $('sys').innerHTML = SYS.map(i => row(i, true)).join('');
+  const sum = L => L.reduce((s, i) => s + ($('i-' + i.id).checked ? i.p : 0), 0);
   const calc = () => {
-    const k = KIT[f.kit.value], ed = ED[f.ed.value], ep = +f.ep.value;
-    const mes = FIX + ep * (k.rec + ed);
-    const tot = k.setup + mes * MESES;
-    const n = ep * MESES;
-    $('tot').textContent = brl(tot);
-    $('setup').textContent = brl(k.setup);
-    $('mes').textContent = brl(mes);
-    $('neps').textContent = n;
-    $('ncut').textContent = n * CUT;
-    $('per').textContent = brl(tot / n);
+    const e = sum(EQ), m = sum(SYS);
+    $('tot').textContent = brl(e + m * 6);
+    $('eqt').textContent = brl(e);
+    $('syt').textContent = brl(m);
+    $('y1').textContent = brl(e + m * 12);
+    $('per').textContent = brl((e + m * 12) / 24);
   };
-  f.addEventListener('change', calc);
-  calc();
+  const preset = k => {
+    [...EQ, ...SYS].forEach(i => { $('i-' + i.id).checked = i.k.includes(k); });
+    document.querySelectorAll('#pre button').forEach(b => b.classList.toggle('on', b.dataset.k === k));
+    calc();
+  };
+  $('pre').addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) preset(b.dataset.k); });
+  document.querySelector('.calc').addEventListener('change', () => { document.querySelectorAll('#pre button').forEach(b => b.classList.remove('on')); calc(); });
+  preset('ess');
 
   // exemplos
   const EX = [
