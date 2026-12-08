@@ -7,6 +7,7 @@
 #   tools/genjutsu.sh restyle <video_url> <preset_id> [img_url...] # muda o estilo visual (mantém movimento e áudio)
 #   tools/genjutsu.sh presets                                      # lista os estilos disponíveis para restyle
 #
+# <video_url>/<img_url> podem ser arquivos locais: o script envia para a Higgsfield.
 # Variáveis opcionais: PROMPT="..."  RESOLUTION=480p|720p|1080p  OUT=saida.mp4
 #
 # Regras da API: vídeo de 4 a 30 s (acima disso corta nos 30 s), URLs públicas
@@ -24,6 +25,20 @@ PROMPT=${PROMPT:-}
 
 call() { curl -sS --fail-with-body -H "Authorization: $AUTH" -H "Content-Type: application/json" "$@"; }
 
+# Se o argumento for um arquivo local, envia para o storage da Higgsfield e devolve a URL pública.
+media() {
+  local f=$1 ct
+  [ -f "$f" ] || { echo "$f"; return; }
+  case "${f,,}" in
+    *.mp4) ct=video/mp4 ;; *.png) ct=image/png ;; *.webp) ct=image/webp ;;
+    *.jpg|*.jpeg) ct=image/jpeg ;; *) echo "Tipo não suportado: $f" >&2; exit 1 ;;
+  esac
+  local up; up=$(call -X POST "$API/files/generate-upload-url" -d "{\"content_type\":\"$ct\"}")
+  local hdrs=(); while IFS= read -r h; do hdrs+=(-H "$h"); done < <(echo "$up" | jq -r '.upload_headers | to_entries[] | "\(.key): \(.value)"')
+  curl -sS --fail-with-body -X PUT "${hdrs[@]}" --upload-file "$f" "$(echo "$up" | jq -r .upload_url)" >&2
+  echo "$up" | jq -r .public_url
+}
+
 mode=${1:-}; shift || true
 case "$mode" in
   presets)
@@ -31,23 +46,26 @@ case "$mode" in
       || call "$API/models/higgsfield/genjutsu/restyle/v1.0/presets"
     exit 0 ;;
   motion|swap)
-    [ $# -ge 2 ] || { sed -n '2,13p' "$0"; exit 1; }
+    [ $# -ge 2 ] || { sed -n '2,15p' "$0"; exit 1; }
     endpoint=$([ "$mode" = motion ] && echo motion-transfer || echo object-swap)
-    video=$1; shift
+    video=$(media "$1"); shift
+    imgs=(); for i in "$@"; do imgs+=("$(media "$i")"); done; set -- "${imgs[@]}"
     body=$(jq -n --arg v "$video" --arg p "$PROMPT" --arg r "$RESOLUTION" \
       '{video_url:$v, prompt:$p, resolution:$r, image_urls:$ARGS.positional}' --args "$@") ;;
   restyle)
-    [ $# -ge 2 ] || { sed -n '2,13p' "$0"; exit 1; }
+    [ $# -ge 2 ] || { sed -n '2,15p' "$0"; exit 1; }
     endpoint=restyle
-    video=$1; preset=$2; shift 2
+    video=$(media "$1"); preset=$2; shift 2
+    imgs=(); for i in "$@"; do imgs+=("$(media "$i")"); done; set -- "${imgs[@]+"${imgs[@]}"}"
     body=$(jq -n --arg v "$video" --arg id "$preset" --arg p "$PROMPT" --arg r "$RESOLUTION" \
       '{video_url:$v, preset_id:$id, prompt:$p, resolution:$r, image_urls:$ARGS.positional}' --args "$@") ;;
-  *) sed -n '2,13p' "$0"; exit 1 ;;
+  *) sed -n '2,15p' "$0"; exit 1 ;;
 esac
 
 echo "Enviando para Genjutsu ($endpoint, $RESOLUTION)..."
 resp=$(call -X POST "$API/higgsfield/genjutsu/$endpoint/v1.0" \
-  -H "Idempotency-Key: $(cat /proc/sys/kernel/random/uuid)" -d "$body")
+  -H "Idempotency-Key: $(cat /proc/sys/kernel/random/uuid)" -d "$body") \
+  || { echo "Erro da API: $resp" >&2; [[ $resp == *not_enough_credits* ]] && echo "Sem créditos de API: recarregue em https://console.higgsfield.ai" >&2; exit 1; }
 id=$(echo "$resp" | jq -r .request_id)
 echo "request_id: $id"
 
