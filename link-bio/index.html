@@ -81,7 +81,7 @@ h2{font-family:'Syne',Arial,sans-serif;font-size:28px;line-height:1.1;margin:44p
 .pf>div{background:var(--card);border-radius:20px;padding:16px}
 .ph{display:flex;align-items:center;gap:14px}
 .ring{width:56px;height:56px;border-radius:50%;padding:3px;background:conic-gradient(#ff4d5e,#ffb84d,#8fd3ff,#2f6bff,#ff4d5e);flex:none;animation:rot 4s linear infinite}
-.ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 15%;display:block;border:2px solid var(--card);animation:rot 4s linear infinite reverse}
+.ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 15%;background:#0a1a45;display:block;border:2px solid var(--card);animation:rot 4s linear infinite reverse}
 .ring span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--deep);color:#fff;font:800 18px 'Syne',sans-serif;animation:rot 4s linear infinite reverse}
 .ph h3{margin:0;font-family:'Syne',Arial,sans-serif;font-size:19px;line-height:1.2}
 .ph small{color:var(--soft);font-size:14px}
@@ -253,7 +253,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Perfis: troque ou acrescente aqui
 const profiles=[
  {n:'Edu Assessoria',d:'Meu perfil · bastidores e trabalhos',i:'E',img:'edu.jpg',ig:'eduuassessoria',tk:null},
- {n:'Grupo Inovar Service',d:'Cliente · Instagram e TikTok',i:'GI',ig:'grupoinovarservice',tk:'grupoinovarservice'},
+ {n:'Grupo Inovar Service',d:'Cliente · Instagram e TikTok',i:'GI',img:'inovar-caminhao.jpg',ig:'grupoinovarservice',tk:'grupoinovarservice'},
  {n:'Dr. Jonas Moraes',d:'Prefeito de Poconé – MT',i:'JM',ig:'drjonasmoraes',tk:'drjonasmoraes'}
 ];
 const lk=(cls,href,icon,label,stroke)=>`<a class="lk ${cls}" href="${esc(href)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" ${stroke?'fill="none" stroke="currentColor" stroke-width="2"':''} aria-hidden="true"><use href="#${icon}"/></svg>${label}</a>`;
