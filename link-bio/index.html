@@ -253,8 +253,8 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Perfis: troque ou acrescente aqui
 const profiles=[
  {n:'Edu Assessoria',d:'Meu perfil · bastidores e trabalhos',i:'E',img:'edu.jpg',ig:'eduuassessoria',tk:null},
- {n:'Grupo Inovar Service',d:'Cliente · Instagram e TikTok',i:'GI',img:'inovar-caminhao.jpg',ig:'grupoinovarservice',tk:'grupoinovarservice'},
- {n:'Dr. Jonas Moraes',d:'Prefeito de Poconé – MT',i:'JM',ig:'drjonasmoraes',tk:'drjonasmoraes'}
+ {n:'Grupo Inovar Service',d:'Cliente · Instagram e TikTok',i:'GI',img:'inovar-logo.png',ig:'grupoinovarservice',tk:'grupoinovarservice'},
+ {n:'Dr. Jonas Moraes',d:'Prefeito de Poconé – MT',i:'JM',img:'jonas.jpg',ig:'drjonasmoraes',tk:'drjonasmoraes'}
 ];
 const lk=(cls,href,icon,label,stroke)=>`<a class="lk ${cls}" href="${esc(href)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" ${stroke?'fill="none" stroke="currentColor" stroke-width="2"':''} aria-hidden="true"><use href="#${icon}"/></svg>${label}</a>`;
 document.getElementById('pfs').innerHTML=profiles.map(p=>`<div class="pf in"><div><div class="ph"><span class="ring">${p.img?`<img src="${esc(p.img)}" alt="Foto de perfil de ${esc(p.n)}">`:`<span>${esc(p.i)}</span>`}</span><span><h3>${esc(p.n)}</h3><small>${esc(p.d)}</small></span></div><div class="links">${lk('ig','https://www.instagram.com/'+p.ig+'/','i-ig','Instagram',1)}${lk('rl','https://www.instagram.com/'+p.ig+'/reels/','i-rl','Vídeos')}${p.tk?lk('tk','https://www.tiktok.com/@'+p.tk,'i-tk','TikTok'):lk('rl','https://wa.me/5565993583648','i-wa','WhatsApp')}</div></div></div>`).join('');
