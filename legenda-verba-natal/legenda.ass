@@ -7,55 +7,55 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,Inter,70,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,0,0,2,110,110,420,1
+Style: Cap,Inter,70,&H00FFFFFF,&H00FFFFFF,&H60000000,&H00000000,-1,0,0,0,100,100,0,0,3,14,0,2,110,110,420,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 0,0:00:00.00,0:00:01.74,Cap,,0,0,250,,{\fad(70,0)}Por que não pegou essa {\c&H0084E55B&}verba{\c&H00FFFFFF&}
-Dialogue: 0,0:00:01.74,0:00:02.62,Cap,,0,0,250,,{\fad(70,0)}e terminou as
-Dialogue: 0,0:00:02.62,0:00:04.34,Cap,,0,0,250,,{\fad(70,0)}{\c&H0084E55B&}escolas abandonadas{\c&H00FFFFFF&}?
-Dialogue: 0,0:00:04.34,0:00:05.84,Cap,,0,0,250,,{\fad(70,0)}Luz de {\c&H0084E55B&}pisca-pisca de Natal{\c&H00FFFFFF&}
-Dialogue: 0,0:00:05.84,0:00:07.26,Cap,,0,0,250,,{\fad(70,0)}não traz benefício algum
-Dialogue: 0,0:00:07.26,0:00:08.82,Cap,,0,0,250,,{\fad(70,0)}para o município.
-Dialogue: 0,0:00:08.82,0:00:09.68,Cap,,0,0,250,,{\fad(70,0)}A nossa intenção
-Dialogue: 0,0:00:09.68,0:00:10.40,Cap,,0,0,250,,{\fad(70,0)}com a iluminação
-Dialogue: 0,0:00:10.40,0:00:11.54,Cap,,0,0,250,,{\fad(70,0)}não foi trazer benefício
-Dialogue: 0,0:00:11.54,0:00:12.14,Cap,,0,0,250,,{\fad(70,0)}para o município,
-Dialogue: 0,0:00:12.14,0:00:13.08,Cap,,0,0,250,,{\fad(70,0)}foi realmente {\c&H0084E55B&}alegrar{\c&H00FFFFFF&}
-Dialogue: 0,0:00:13.08,0:00:14.90,Cap,,0,0,250,,{\fad(70,0)}e trazer o {\c&H0084E55B&}clima de Natal{\c&H00FFFFFF&}.
-Dialogue: 0,0:00:14.90,0:00:15.78,Cap,,0,0,250,,{\fad(70,0)}E em relação às
-Dialogue: 0,0:00:15.78,0:00:17.84,Cap,,0,0,250,,{\fad(70,0)}{\c&H0084E55B&}escolas abandonadas{\c&H00FFFFFF&},
-Dialogue: 0,0:00:17.84,0:00:18.66,Cap,,0,0,250,,{\fad(70,0)}algumas considerações
-Dialogue: 0,0:00:18.66,0:00:19.48,Cap,,0,0,250,,{\fad(70,0)}precisam ser feitas.
-Dialogue: 0,0:00:19.48,0:00:20.14,Cap,,0,0,250,,{\fad(70,0)}Primeiro, porque
-Dialogue: 0,0:00:20.14,0:00:22.90,Cap,,0,0,250,,{\fad(70,0)}{\c&H0084E55B&}essa verba não é para isso{\c&H00FFFFFF&}.
-Dialogue: 0,0:00:22.90,0:00:24.24,Cap,,0,0,250,,{\fad(70,0)}A verba para as escolas
-Dialogue: 0,0:00:24.24,0:00:25.14,Cap,,0,0,250,,{\fad(70,0)}é um {\c&H0084E55B&}convênio{\c&H00FFFFFF&}
-Dialogue: 0,0:00:25.14,0:00:26.50,Cap,,0,0,250,,{\fad(70,0)}com o {\c&H0084E55B&}governo do Estado{\c&H00FFFFFF&},
-Dialogue: 0,0:00:26.50,0:00:28.86,Cap,,0,0,250,,{\fad(70,0)}e que só está parado
-Dialogue: 0,0:00:28.86,0:00:31.00,Cap,,0,0,250,,{\fad(70,0)}porque a {\c&H0084E55B&}gestão anterior{\c&H00FFFFFF&}
-Dialogue: 0,0:00:31.00,0:00:32.94,Cap,,0,0,250,,{\fad(70,0)}fez um {\c&H0084E55B&}projeto errado{\c&H00FFFFFF&}
-Dialogue: 0,0:00:32.94,0:00:34.36,Cap,,0,0,250,,{\fad(70,0)}e esse projeto daí
-Dialogue: 0,0:00:34.36,0:00:35.50,Cap,,0,0,250,,{\fad(70,0)}a gente teve que fazer
-Dialogue: 0,0:00:35.50,0:00:36.92,Cap,,0,0,250,,{\fad(70,0)}{\c&H0084E55B&}adequação do projeto{\c&H00FFFFFF&},
-Dialogue: 0,0:00:36.92,0:00:38.38,Cap,,0,0,250,,{\fad(70,0)}fazer {\c&H0084E55B&}adequação de planilha{\c&H00FFFFFF&},
-Dialogue: 0,0:00:38.38,0:00:40.22,Cap,,0,0,250,,{\fad(70,0)}passar por todo o processo,
-Dialogue: 0,0:00:40.22,0:00:41.70,Cap,,0,0,250,,{\fad(70,0)}que {\c&H0084E55B&}não é um processo rápido{\c&H00FFFFFF&},
-Dialogue: 0,0:00:41.70,0:00:43.40,Cap,,0,0,250,,{\fad(70,0)}não depende só do município,
-Dialogue: 0,0:00:43.40,0:00:44.04,Cap,,0,0,250,,{\fad(70,0)}depende também
-Dialogue: 0,0:00:44.04,0:00:45.44,Cap,,0,0,250,,{\fad(70,0)}do {\c&H0084E55B&}governo do Estado{\c&H00FFFFFF&},
-Dialogue: 0,0:00:45.44,0:00:46.92,Cap,,0,0,250,,{\fad(70,0)}para a gente poder corrigir
-Dialogue: 0,0:00:46.92,0:00:48.02,Cap,,0,0,250,,{\fad(70,0)}aquilo que foi {\c&H0084E55B&}feito errado{\c&H00FFFFFF&}
-Dialogue: 0,0:00:48.02,0:00:49.22,Cap,,0,0,250,,{\fad(70,0)}no passado,
-Dialogue: 0,0:00:49.22,0:00:49.94,Cap,,0,0,250,,{\fad(70,0)}porque eu não tenho como
-Dialogue: 0,0:00:49.94,0:00:50.90,Cap,,0,0,250,,{\fad(70,0)}colocar um telhado
-Dialogue: 0,0:00:50.90,0:00:51.42,Cap,,0,0,250,,{\fad(70,0)}se eu não tiver
-Dialogue: 0,0:00:51.42,0:00:52.04,Cap,,0,0,250,,{\fad(70,0)}uma {\c&H0084E55B&}estrutura{\c&H00FFFFFF&}
-Dialogue: 0,0:00:52.04,0:00:53.34,Cap,,0,0,250,,{\fad(70,0)}para poder suportar,
-Dialogue: 0,0:00:53.34,0:00:54.12,Cap,,0,0,250,,{\fad(70,0)}aí vou estar colocando
-Dialogue: 0,0:00:54.12,0:00:55.62,Cap,,0,0,250,,{\fad(70,0)}a {\c&H0084E55B&}vida das crianças em risco{\c&H00FFFFFF&}.
-Dialogue: 0,0:00:55.62,0:00:58.12,Cap,,0,0,250,,{\fad(70,0)}E {\c&H0084E55B&}não é por falta de dinheiro{\c&H00FFFFFF&},
-Dialogue: 0,0:00:58.12,0:00:58.70,Cap,,0,0,250,,{\fad(70,0)}essa verba daí
-Dialogue: 0,0:00:58.70,0:00:59.84,Cap,,0,0,250,,{\fad(70,0)}{\c&H0084E55B&}não tem nada a ver{\c&H00FFFFFF&}
-Dialogue: 0,0:00:59.84,0:01:01.54,Cap,,0,0,250,,{\fad(70,0)}uma coisa com a outra,
-Dialogue: 0,0:01:01.54,0:01:02.58,Cap,,0,0,250,,{\fad(70,0)}tá bom?
+Dialogue: 0,0:00:00.00,0:00:01.74,Cap,,0,0,880,,{\fad(70,0)}Por que não pegou essa {\c&H0084E55B&}verba{\c&H00FFFFFF&}
+Dialogue: 0,0:00:01.74,0:00:02.62,Cap,,0,0,880,,{\fad(70,0)}e terminou as
+Dialogue: 0,0:00:02.62,0:00:04.34,Cap,,0,0,880,,{\fad(70,0)}{\c&H0084E55B&}escolas abandonadas{\c&H00FFFFFF&}?
+Dialogue: 0,0:00:04.34,0:00:05.84,Cap,,0,0,880,,{\fad(70,0)}Luz de {\c&H0084E55B&}pisca-pisca de Natal{\c&H00FFFFFF&}
+Dialogue: 0,0:00:05.84,0:00:07.26,Cap,,0,0,880,,{\fad(70,0)}não traz benefício algum
+Dialogue: 0,0:00:07.26,0:00:08.82,Cap,,0,0,880,,{\fad(70,0)}para o município.
+Dialogue: 0,0:00:08.82,0:00:09.68,Cap,,0,0,880,,{\fad(70,0)}A nossa intenção
+Dialogue: 0,0:00:09.68,0:00:10.40,Cap,,0,0,880,,{\fad(70,0)}com a iluminação
+Dialogue: 0,0:00:10.40,0:00:11.54,Cap,,0,0,880,,{\fad(70,0)}não foi trazer benefício
+Dialogue: 0,0:00:11.54,0:00:12.14,Cap,,0,0,880,,{\fad(70,0)}para o município,
+Dialogue: 0,0:00:12.14,0:00:13.08,Cap,,0,0,880,,{\fad(70,0)}foi realmente {\c&H0084E55B&}alegrar{\c&H00FFFFFF&}
+Dialogue: 0,0:00:13.08,0:00:14.90,Cap,,0,0,880,,{\fad(70,0)}e trazer o {\c&H0084E55B&}clima de Natal{\c&H00FFFFFF&}.
+Dialogue: 0,0:00:14.90,0:00:15.78,Cap,,0,0,880,,{\fad(70,0)}E em relação às
+Dialogue: 0,0:00:15.78,0:00:17.84,Cap,,0,0,880,,{\fad(70,0)}{\c&H0084E55B&}escolas abandonadas{\c&H00FFFFFF&},
+Dialogue: 0,0:00:17.84,0:00:18.66,Cap,,0,0,880,,{\fad(70,0)}algumas considerações
+Dialogue: 0,0:00:18.66,0:00:19.48,Cap,,0,0,880,,{\fad(70,0)}precisam ser feitas.
+Dialogue: 0,0:00:19.48,0:00:20.14,Cap,,0,0,880,,{\fad(70,0)}Primeiro, porque
+Dialogue: 0,0:00:20.14,0:00:22.90,Cap,,0,0,880,,{\fad(70,0)}{\c&H0084E55B&}essa verba não é para isso{\c&H00FFFFFF&}.
+Dialogue: 0,0:00:22.90,0:00:24.24,Cap,,0,0,880,,{\fad(70,0)}A verba para as escolas
+Dialogue: 0,0:00:24.24,0:00:25.14,Cap,,0,0,880,,{\fad(70,0)}é um {\c&H0084E55B&}convênio{\c&H00FFFFFF&}
+Dialogue: 0,0:00:25.14,0:00:26.50,Cap,,0,0,880,,{\fad(70,0)}com o {\c&H0084E55B&}governo do Estado{\c&H00FFFFFF&},
+Dialogue: 0,0:00:26.50,0:00:28.86,Cap,,0,0,880,,{\fad(70,0)}e que só está parado
+Dialogue: 0,0:00:28.86,0:00:31.00,Cap,,0,0,880,,{\fad(70,0)}porque a {\c&H0084E55B&}gestão anterior{\c&H00FFFFFF&}
+Dialogue: 0,0:00:31.00,0:00:32.94,Cap,,0,0,880,,{\fad(70,0)}fez um {\c&H0084E55B&}projeto errado{\c&H00FFFFFF&}
+Dialogue: 0,0:00:32.94,0:00:34.36,Cap,,0,0,880,,{\fad(70,0)}e esse projeto daí
+Dialogue: 0,0:00:34.36,0:00:35.50,Cap,,0,0,880,,{\fad(70,0)}a gente teve que fazer
+Dialogue: 0,0:00:35.50,0:00:36.92,Cap,,0,0,880,,{\fad(70,0)}{\c&H0084E55B&}adequação do projeto{\c&H00FFFFFF&},
+Dialogue: 0,0:00:36.92,0:00:38.38,Cap,,0,0,880,,{\fad(70,0)}fazer {\c&H0084E55B&}adequação de planilha{\c&H00FFFFFF&},
+Dialogue: 0,0:00:38.38,0:00:40.22,Cap,,0,0,880,,{\fad(70,0)}passar por todo o processo,
+Dialogue: 0,0:00:40.22,0:00:41.70,Cap,,0,0,880,,{\fad(70,0)}que {\c&H0084E55B&}não é um processo rápido{\c&H00FFFFFF&},
+Dialogue: 0,0:00:41.70,0:00:43.40,Cap,,0,0,880,,{\fad(70,0)}não depende só do município,
+Dialogue: 0,0:00:43.40,0:00:44.04,Cap,,0,0,880,,{\fad(70,0)}depende também
+Dialogue: 0,0:00:44.04,0:00:45.44,Cap,,0,0,880,,{\fad(70,0)}do {\c&H0084E55B&}governo do Estado{\c&H00FFFFFF&},
+Dialogue: 0,0:00:45.44,0:00:46.92,Cap,,0,0,880,,{\fad(70,0)}para a gente poder corrigir
+Dialogue: 0,0:00:46.92,0:00:48.02,Cap,,0,0,880,,{\fad(70,0)}aquilo que foi {\c&H0084E55B&}feito errado{\c&H00FFFFFF&}
+Dialogue: 0,0:00:48.02,0:00:49.22,Cap,,0,0,880,,{\fad(70,0)}no passado,
+Dialogue: 0,0:00:49.22,0:00:49.94,Cap,,0,0,880,,{\fad(70,0)}porque eu não tenho como
+Dialogue: 0,0:00:49.94,0:00:50.90,Cap,,0,0,880,,{\fad(70,0)}colocar um telhado
+Dialogue: 0,0:00:50.90,0:00:51.42,Cap,,0,0,880,,{\fad(70,0)}se eu não tiver
+Dialogue: 0,0:00:51.42,0:00:52.04,Cap,,0,0,880,,{\fad(70,0)}uma {\c&H0084E55B&}estrutura{\c&H00FFFFFF&}
+Dialogue: 0,0:00:52.04,0:00:53.34,Cap,,0,0,880,,{\fad(70,0)}para poder suportar,
+Dialogue: 0,0:00:53.34,0:00:54.12,Cap,,0,0,880,,{\fad(70,0)}aí vou estar colocando
+Dialogue: 0,0:00:54.12,0:00:55.62,Cap,,0,0,880,,{\fad(70,0)}a {\c&H0084E55B&}vida das crianças em risco{\c&H00FFFFFF&}.
+Dialogue: 0,0:00:55.62,0:00:58.12,Cap,,0,0,880,,{\fad(70,0)}E {\c&H0084E55B&}não é por falta de dinheiro{\c&H00FFFFFF&},
+Dialogue: 0,0:00:58.12,0:00:58.70,Cap,,0,0,880,,{\fad(70,0)}essa verba daí
+Dialogue: 0,0:00:58.70,0:00:59.84,Cap,,0,0,880,,{\fad(70,0)}{\c&H0084E55B&}não tem nada a ver{\c&H00FFFFFF&}
+Dialogue: 0,0:00:59.84,0:01:01.54,Cap,,0,0,880,,{\fad(70,0)}uma coisa com a outra,
+Dialogue: 0,0:01:01.54,0:01:02.58,Cap,,0,0,880,,{\fad(70,0)}tá bom?
