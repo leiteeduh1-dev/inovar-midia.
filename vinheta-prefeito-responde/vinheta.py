@@ -19,19 +19,19 @@ bg=Image.fromarray(np.clip(bg,0,255).astype(np.uint8)).filter(ImageFilter.Gaussi
 # ---------- cutout with white sticker border
 cut=Image.open(D+'/f0_cut.png').convert('RGBA')
 bb=cut.getchannel('A').point(lambda v:255 if v>40 else 0).getbbox()
-cut=cut.crop((0,bb[1],W,1400))           # head to just above knee/overlays
+cut=cut.crop((0,bb[1],W,1370))           # head to just above knee/overlays
 a=cut.getchannel('A')
 border=a.filter(ImageFilter.MaxFilter(31)).filter(ImageFilter.GaussianBlur(1.2)).point(lambda v:255 if v>110 else 0)
 sticker=Image.new('RGBA',cut.size,(255,255,255,0)); sticker.putalpha(border)
 sticker.alpha_composite(cut)
-S=1.18; sticker=sticker.resize((int(sticker.width*S),int(sticker.height*S)),Image.LANCZOS)
-SX=(W-sticker.width)//2+20; SY=H-sticker.height+160
+S=1.12; sticker=sticker.resize((int(sticker.width*S),int(sticker.height*S)),Image.LANCZOS)
+SX=(W-sticker.width)//2+20; SY=H-sticker.height+70
 # ---------- title
-def grunge(img,density=0.006,seed=1):
+def grunge(img,density=0.0035,seed=1):
     r=np.random.default_rng(seed); al=np.array(img.getchannel('A')).astype(np.float32)
     holes=(r.random(al.shape)<density).astype(np.uint8)*255
-    holes=np.array(Image.fromarray(holes).filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(0.8)))
-    al=al*(1-holes/255*0.85); img.putalpha(Image.fromarray(al.astype(np.uint8))); return img
+    holes=np.array(Image.fromarray(holes).filter(ImageFilter.MaxFilter(3)).filter(ImageFilter.GaussianBlur(2.2)))
+    al=al*(1-np.clip(holes/255*2.2,0,1)*0.9); img.putalpha(Image.fromarray(al.astype(np.uint8))); return img
 fT=ImageFont.truetype(FD+'Anton-Regular.ttf',250)
 word="RESPONDE"; letters=[]; x=0
 for i,ch in enumerate(word):
@@ -40,7 +40,7 @@ for i,ch in enumerate(word):
     d.text((14,14),ch,font=fT,fill=G_DARK+(255,))        # hard offset (3D slab)
     d.text((0,0),ch,font=fT,fill=G_BRIGHT+(255,))
     letters.append((grunge(L,seed=i),x)); x+=w
-TW=x; TX=(W-TW)//2; TY=150
+TW=x; TX=(W-TW)//2; TY=330
 fP=ImageFont.truetype(FD+'Montserrat-VF.ttf',62); fP.set_variation_by_name('ExtraBold')
 ptxt="O PREFEITO"; pb=fP.getbbox(ptxt); pw,ph=pb[2]-pb[0]+64,pb[3]+30
 pill=Image.new('RGBA',(pw,ph),(0,0,0,0)); d=ImageDraw.Draw(pill)
@@ -50,7 +50,7 @@ PX=(W-pw)//2; PY=TY+150
 # ---------- burst lines (two stop-motion states)
 def burst(seed):
     im=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(im); r=random.Random(seed)
-    for cx,cy,angs in [(400,900,[195,222,250]),(830,930,[-25,-2,22])]:
+    for cx,cy,angs in [(410,930,[195,222,250]),(840,950,[-25,-2,22])]:
         for a in angs:
             a=math.radians(a+r.uniform(-5,5)); r0=r.uniform(95,115); r1=r0+r.uniform(110,150)
             p0=(cx+r0*math.cos(a),cy+r0*math.sin(a)); p1=(cx+r1*math.cos(a),cy+r1*math.sin(a))
@@ -64,12 +64,12 @@ def place(canvas,im,x,y,scale=1.0,alpha=1.0):
     if alpha<1.0:
         im=im.copy(); im.putalpha(im.getchannel('A').point(lambda v:int(v*alpha)))
     canvas.alpha_composite(im,(int(x),int(y)))
-TR0=3.75
+TR0=3.05
 VF=Image.open(sys.argv[4]).convert('RGB') if len(sys.argv)>4 else None
 def frame_base(t):
     return frame(t,True)
 def frame(t,base=False):
-    if not base and t>=TR0 and VF is not None: return glitch(t)
+    if not base and t>=TR0: return glitch(t)
     c=bg.convert('RGBA').copy()
     # sticker slide-up
     p=ease_out_back((t-0.12)/0.45,1.2); place(c,sticker,SX,SY+(1-p)*1300 if t>0.12 else H)
@@ -98,15 +98,16 @@ def glitch(t):
     global LAST
     if LAST is None: LAST=frame_base(TR0-1/FPS)
     q=(t-TR0)/0.5               # 0..1
+    if VF is None: q=min(q,1)*0.5
     k=math.sin(math.pi*min(q,1))  # peak mid
-    src=LAST if q<0.5 else VF
+    src=LAST if (q<0.5 or VF is None) else VF
     blur=src.filter(ImageFilter.GaussianBlur(2+38*k))
     out=rgbsplit(blur,int(6+70*k))
     z=1+0.18*k; nw,nh=int(W*z),int(H*z)
     out=out.resize((nw,nh),Image.BILINEAR).crop(((nw-W)//2,(nh-H)//2,(nw-W)//2+W,(nh-H)//2+H))
     tint=Image.new('RGB',(W,H),(60,255,140))
     out=Image.blend(out,tint,0.25*k)
-    if q>=0.85: out=Image.blend(out,VF,(q-0.85)/0.15)
+    if VF is not None and q>=0.85: out=Image.blend(out,VF,(q-0.85)/0.15)
     return out
 import subprocess
 pp=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-',
