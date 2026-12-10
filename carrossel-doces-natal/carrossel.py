@@ -76,7 +76,7 @@ def place_cut(img,path,cx,bottom,maxw,maxh):
     img.alpha_composite(im,(x,y)); return (x,y,im.width,im.height)
 # ---------- rope path (through all slides), drawn under desserts
 X=lambda k,x:k*SW+x
-rope=[(330,1125),(X(0,520),1150),(X(0,900),1060),(X(1,150),930),(X(1,540),900),
+rope=[(int(10+615*0.74),int(690+495*0.74)),(X(0,720),1058),(X(0,980),1010),(X(1,150),930),(X(1,540),900),
       (X(1,960),930),(X(2,120),1120),(X(2,540),930),(X(2,980),960),(X(3,140),1130),
       (X(3,540),930),(X(3,960),950),(X(4,130),1100),(X(4,230),1060)]
 draw_rope(canvas,rope)
@@ -100,27 +100,12 @@ put_card(make_card(D+'/brigadeirao.png',840,680,fy=0.55,fx=0.45),X(2,540),480,-2
 put_card(make_card(D+'/morango.png',840,680,fy=0.5,fx=0.5),X(3,540),560,2.5)
 put_card(make_card(D+'/juntos.png',800,760,fy=0.35),X(4,540),330,-2)
 bow(canvas,X(1,140),930,0.6,10); bow(canvas,X(2,140),1110,0.6,-8); bow(canvas,X(3,140),1120,0.6,8); bow(canvas,X(4,170),1070,0.6,-12)
-# ---------- slide 1: santa mitten pulling the rope (original drawing)
-RED=(206,38,52); RED_D=(150,20,36); RED_L=(236,90,96)
-M=Image.new('RGBA',(700,520),(0,0,0,0)); d=ImageDraw.Draw(M); OL=(120,14,28); ow=6
-d.rectangle((-40,170,200,380),fill=RED,outline=OL,width=ow)                        # sleeve
-d.rectangle((-40,345,200,380),fill=(186,30,46))
-d.rounded_rectangle((235,130,470,400),radius=100,fill=RED,outline=OL,width=ow)      # fist
-d.pieslice((235,250,470,400),0,180,fill=(186,30,46))                                      # bottom shade
-d.rounded_rectangle((235,130,470,400),radius=100,outline=OL,width=ow)
-for yy_ in (205,265,325):                                                           # knuckle lines
-    d.arc((395,yy_-28,455,yy_+28),300,60,fill=OL,width=5)
-d.rounded_rectangle((300,200,455,280),radius=40,fill=RED,outline=OL,width=ow)       # thumb across rope
-d.ellipse((318,212,350,236),fill=RED_L)
-fur=(255,255,255); fo=(215,205,210)
-for i in range(8):                                                                  # fluffy cuff
-    yy_=150+i*32; d.ellipse((170,yy_-6,262,yy_+60),fill=fur,outline=fo,width=3)
-d.rounded_rectangle((185,150,250,410),radius=30,fill=fur)
-sh=Image.new('RGBA',M.size,(0,0,0,0)); sh.putalpha(M.getchannel('A').point(lambda v:v*0.35))
-M=M.rotate(8,resample=Image.BICUBIC,expand=False)
-sh=sh.rotate(8,resample=Image.BICUBIC,expand=False)
-canvas.alpha_composite(sh.filter(ImageFilter.GaussianBlur(14)),(-60+10,880+18))
-canvas.alpha_composite(M,(-60,880))
+# ---------- slide 1: Santa pulling the rope (original drawing)
+sa=Image.open(D+'/santa.png').convert('RGBA'); sc=0.74; sa=sa.resize((int(sa.width*sc),int(sa.height*sc)),Image.LANCZOS)
+SXp,SYp=10,690
+shd=Image.new('RGBA',canvas.size,(0,0,0,0)); ImageDraw.Draw(shd).ellipse((SXp+170,SYp+sa.height-70,SXp+440,SYp+sa.height-30),fill=(90,40,70,70))
+canvas.alpha_composite(shd.filter(ImageFilter.GaussianBlur(14)))
+canvas.alpha_composite(sa,(SXp,SYp))
 # ---------- texts
 text_line(canvas,[('Se você',F_SANS(130),PINK)],X(0,540),300)
 text_line(canvas,[('bobear...',F_IT(210),PINK)],X(0,540),440)
