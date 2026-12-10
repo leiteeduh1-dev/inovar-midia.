@@ -19,12 +19,12 @@ bg=Image.fromarray(np.clip(bg,0,255).astype(np.uint8)).filter(ImageFilter.Gaussi
 # ---------- cutout with white sticker border
 cut=Image.open(D+'/f0_cut.png').convert('RGBA')
 bb=cut.getchannel('A').point(lambda v:255 if v>40 else 0).getbbox()
-cut=cut.crop((0,bb[1],W,1370))           # head to just above knee/overlays
+cut=cut.crop((0,bb[1],W,1320))           # head to just above knee/overlays
 a=cut.getchannel('A')
 border=a.filter(ImageFilter.MaxFilter(31)).filter(ImageFilter.GaussianBlur(1.2)).point(lambda v:255 if v>110 else 0)
 sticker=Image.new('RGBA',cut.size,(255,255,255,0)); sticker.putalpha(border)
 sticker.alpha_composite(cut)
-S=1.12; sticker=sticker.resize((int(sticker.width*S),int(sticker.height*S)),Image.LANCZOS)
+S=1.0; sticker=sticker.resize((int(sticker.width*S),int(sticker.height*S)),Image.LANCZOS)
 SX=(W-sticker.width)//2+20; SY=H-sticker.height+70
 # ---------- title
 def grunge(img,density=0.0035,seed=1):
@@ -50,7 +50,7 @@ PX=(W-pw)//2; PY=TY+150
 # ---------- burst lines (two stop-motion states)
 def burst(seed):
     im=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(im); r=random.Random(seed)
-    for cx,cy,angs in [(410,930,[195,222,250]),(840,950,[-25,-2,22])]:
+    for cx,cy,angs in [(450,960,[195,222,250]),(830,990,[-25,-2,22])]:
         for a in angs:
             a=math.radians(a+r.uniform(-5,5)); r0=r.uniform(95,115); r1=r0+r.uniform(110,150)
             p0=(cx+r0*math.cos(a),cy+r0*math.sin(a)); p1=(cx+r1*math.cos(a),cy+r1*math.sin(a))
