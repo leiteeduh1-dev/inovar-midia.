@@ -19,13 +19,13 @@ bg=Image.fromarray(np.clip(bg,0,255).astype(np.uint8)).filter(ImageFilter.Gaussi
 # ---------- cutout with white sticker border
 cut=Image.open(D+'/f0_cut.png').convert('RGBA')
 bb=cut.getchannel('A').point(lambda v:255 if v>40 else 0).getbbox()
-cut=cut.crop((0,bb[1],W,1320))           # head to just above knee/overlays
+cut=cut.crop((0,bb[1],W,1370))           # head to just above knee/overlays
 a=cut.getchannel('A')
 border=a.filter(ImageFilter.MaxFilter(31)).filter(ImageFilter.GaussianBlur(1.2)).point(lambda v:255 if v>110 else 0)
 sticker=Image.new('RGBA',cut.size,(255,255,255,0)); sticker.putalpha(border)
 sticker.alpha_composite(cut)
-S=1.0; sticker=sticker.resize((int(sticker.width*S),int(sticker.height*S)),Image.LANCZOS)
-SX=(W-sticker.width)//2+20; SY=H-sticker.height+70
+S=1.08; sticker=sticker.resize((int(sticker.width*S),int(sticker.height*S)),Image.LANCZOS)
+SX=(W-sticker.width)//2-80; SY=719
 # ---------- title
 def grunge(img,density=0.0035,seed=1):
     r=np.random.default_rng(seed); al=np.array(img.getchannel('A')).astype(np.float32)
@@ -40,7 +40,7 @@ for i,ch in enumerate(word):
     d.text((14,14),ch,font=fT,fill=G_DARK+(255,))        # hard offset (3D slab)
     d.text((0,0),ch,font=fT,fill=G_BRIGHT+(255,))
     letters.append((grunge(L,seed=i),x)); x+=w
-TW=x; TX=(W-TW)//2; TY=330
+TW=x; TX=(W-TW)//2; TY=300
 fP=ImageFont.truetype(FD+'Montserrat-VF.ttf',62); fP.set_variation_by_name('ExtraBold')
 ptxt="O PREFEITO"; pb=fP.getbbox(ptxt); pw,ph=pb[2]-pb[0]+64,pb[3]+30
 pill=Image.new('RGBA',(pw,ph),(0,0,0,0)); d=ImageDraw.Draw(pill)
@@ -50,7 +50,7 @@ PX=(W-pw)//2; PY=TY+150
 # ---------- burst lines (two stop-motion states)
 def burst(seed):
     im=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(im); r=random.Random(seed)
-    for cx,cy,angs in [(450,960,[195,222,250]),(830,990,[-25,-2,22])]:
+    for cx,cy,angs in [(400,950,[195,222,250]),(830,970,[-28,-4,20])]:
         for a in angs:
             a=math.radians(a+r.uniform(-5,5)); r0=r.uniform(95,115); r1=r0+r.uniform(110,150)
             p0=(cx+r0*math.cos(a),cy+r0*math.sin(a)); p1=(cx+r1*math.cos(a),cy+r1*math.sin(a))
