@@ -3,6 +3,7 @@
 //   node tools/render-mp4.mjs                 -> video/ourocard-colecione-momentos.mp4 (30 fps)
 //   node tools/render-mp4.mjs --fps 60
 //   node tools/render-mp4.mjs --stills 3,9,20  -> out/still-*.png (conferência)
+// O áudio (narração + efeitos) vem de assets/audio/trilha.m4a — gere antes com tools/gerar_audio.py.
 // Requer: Playwright (com Chromium) e ffmpeg no PATH.
 import { chromium } from 'playwright';
 import { spawn } from 'node:child_process';
@@ -36,6 +37,7 @@ if (stills) {
 }
 
 const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-',
+  '-i', resolve(root, 'assets/audio/trilha.m4a'), '-map', '0:v', '-map', '1:a', '-c:a', 'copy', '-shortest',
   '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out], { stdio: ['pipe', 'inherit', 'inherit'] });
 
 const total = Math.round(duration * fps);

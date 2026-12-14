@@ -11,16 +11,9 @@
     <!-- Palco nativo 1920×1080; escalado via JS para caber na janela -->
     <div class="stage-wrap" id="stageWrap">
       <div class="stage" id="stage" role="img"
-           aria-label="Animação horizontal: fachada do Banco do Brasil, cartões Ourocard, explicação das partes do cartão e encerramento com a chamada Colecione momentos — Cartão do BB. Peça e Use.">
+           aria-label="Animação horizontal: cartões Ourocard, explicação das partes do cartão e encerramento com a chamada Colecione momentos — Cartão do BB. Peça e Use.">
 
-        <!-- CENA 1 · Abertura: fachada -->
-        <section class="scene" id="scFachada">
-          <img class="asset" id="fachada" src="assets/referencia-fachada.jpg" alt="" data-fallback="Fachada">
-          <div class="vignette"></div>
-          <div class="glow" id="glow"></div>
-        </section>
-
-        <!-- CENAS 2 e 5 · Fundo amarelo (produto + encerramento) -->
+        <!-- Fundo amarelo (abertura com produto + encerramento) -->
         <section class="scene yellow" id="scAmarelo">
           <svg class="lines" id="lines" viewBox="0 0 1920 1080" aria-hidden="true">
             <rect id="rectA" x="-170" y="-250" width="340" height="500" rx="22"/>
@@ -47,7 +40,7 @@
           </div>
         </section>
 
-        <!-- CENA 3/4 · Detalhes do cartão -->
+        <!-- Detalhes do cartão -->
         <section class="scene cyan" id="scDetalhes">
           <div class="diag" id="diag">
             <img class="asset" src="assets/referencia-detalhes.png" alt="" data-fallback="Detalhes do cartão">
@@ -77,10 +70,14 @@
           <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="1.5">1,5×</option><option value="2">2×</option>
         </select>
       </label>
+      <button id="btnMute" type="button" aria-label="Silenciar">🔊</button>
       <button id="btnFull" type="button" aria-label="Tela cheia">⛶</button>
     </div>
     <p class="note">Estudo criativo / conceito — não é peça oficial nem aprovada pelo Banco do Brasil.</p>
   </main>
+  <!-- narração + efeitos sonoros mixados (gerado por tools/gerar_audio.py) -->
+  <audio id="audio" src="assets/audio/trilha.m4a" preload="auto"></audio>
+  <script src="timeline.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

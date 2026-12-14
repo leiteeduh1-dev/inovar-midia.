@@ -5,7 +5,8 @@
   'use strict';
 
   const W = 1920, H = 1080;
-  const DURATION = 34;
+  const TL = window.TL;
+  const DURATION = TL.duration;
   const params = new URLSearchParams(location.search);
   const RENDER_MODE = params.has('render');
   const REDUCED = !RENDER_MODE && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -67,26 +68,22 @@
     { c: [330, 580], z: 2.4 },  // data de validade
     { c: [720, 610], z: 2.4 },  // CVV / código de segurança
   ];
-  const D0 = 13.9, STEP = 1.5, MOVE = 0.65;
-
   function camera(t) {
-    // intro
-    if (t < D0) {
-      const p = ease.out(mv(prog(t, 12.4, 13.6)));
+    const { intro, d0, step, move, pullOut } = TL.detail;
+    if (t < d0) {
+      const p = ease.out(mv(prog(t, intro[0], intro[1])));
       return { c: OVERVIEW.c, z: lerp(1.15, OVERVIEW.z, p) };
     }
-    // paradas
-    const endStops = D0 + STEP * STOPS.length;
+    const endStops = d0 + step * STOPS.length;
     if (t < endStops) {
-      const i = Math.floor((t - D0) / STEP);
+      const i = Math.floor((t - d0) / step);
       const from = i === 0 ? OVERVIEW : STOPS[i - 1];
       const to = STOPS[i];
-      const p = ease.inOut(mv(prog(t, D0 + STEP * i, D0 + STEP * i + MOVE)));
+      const p = ease.inOut(mv(prog(t, d0 + step * i, d0 + step * i + move)));
       return { c: [lerp(from.c[0], to.c[0], p), lerp(from.c[1], to.c[1], p)], z: lerp(from.z, to.z, p) };
     }
-    // recuo final para a visão geral
     const last = STOPS[STOPS.length - 1];
-    const p = ease.inOut(mv(prog(t, endStops, endStops + 0.9)));
+    const p = ease.inOut(mv(prog(t, endStops, endStops + pullOut)));
     return { c: [lerp(last.c[0], OVERVIEW.c[0], p), lerp(last.c[1], OVERVIEW.c[1], p)], z: lerp(last.z, OVERVIEW.z, p) };
   }
 
@@ -95,33 +92,17 @@
   const dots = Array.from(document.querySelectorAll('#dots i'));
 
   function render(t) {
-    // ===== CENA 1 · Fachada (0 – 6 s) =====
-    const scF = $('scFachada');
-    css(scF, { display: t < 6.2 ? 'block' : 'none', opacity: prog(t, 0, 0.7) });
-    if (t < 6.2) {
-      const p = ease.inOut(mv(prog(t, 0, 6)));
-      const s = lerp(1.05, 1.25, p), cx = lerp(950, 1000, p), cy = lerp(700, 600, p);
-      const tx = W / 2 - cx * s, ty = H / 2 - cy * s;
-      css($('fachada'), { transform: `translate(${tx}px,${ty}px) scale(${s})` });
-      // brilho sobre o letreiro do símbolo (≈ 735,840 na foto)
-      const gx = tx + 735 * s - 450, gy = ty + 840 * s - 450;
-      const pulse = prog(t, 0.6, 2.4) * (0.75 + 0.25 * Math.sin(t * 2.2));
-      css($('glow'), { transform: `translate(${gx}px,${gy}px)`, opacity: pulse * (1 - prog(t, 4.6, 5.6)) });
-    }
+    const I = TL.intro, D = TL.detail, O = TL.outro;
+    const SPLIT = D.intro[0] + 1;   // antes: cena do produto; depois: encerramento
 
-    // ===== Transições do fundo amarelo =====
-    const scA = $('scAmarelo');
-    const wipeA = ease.inOut(prog(t, 5.0, 6.0));
-    css(scA, {
-      display: t >= 5.0 ? 'block' : 'none',
-      clipPath: t < 6.0 ? halfPlane(NX, NY, wipeA * CMAX) : 'none',
-    });
+    // ===== Fundo amarelo (abertura e encerramento) =====
+    css($('scAmarelo'), { display: 'block', opacity: prog(t, I.fade[0], I.fade[1]) });
 
-    // retângulos: desenhados na cena 2 e de novo na cena 5
+    // retângulos ciano: desenhados na abertura e de novo no encerramento
     RECTS.forEach((r, i) => {
       const el = $(r.id);
-      const d = t < 13 ? ease.inOut(prog(t, 5.6 + i * 0.18, 7.2 + i * 0.18))
-                       : ease.inOut(prog(t, 26.6 + i * 0.18, 28.1 + i * 0.18));
+      const t0 = (t < SPLIT ? I.rects : O.rects) + i * 0.18;
+      const d = ease.inOut(prog(t, t0, t0 + 1.5));
       const drift = REDUCED ? 0 : Math.sin(t * 0.35 + i) * 3;
       el.setAttribute('transform', `translate(${r.x} ${r.y}) rotate(${r.r + drift})`);
       el.setAttribute('stroke-dasharray', r.len);
@@ -130,29 +111,29 @@
 
     // título "Colecione momentos": sobe dentro da máscara
     let yCol, yMom;
-    if (t < 13) {
-      yCol = lerp(110, 0, ease.out(mv(prog(t, 6.0, 6.8)))) - 115 * ease.in(mv(prog(t, 11.4, 12.1)));
-      yMom = lerp(110, 0, ease.out(mv(prog(t, 6.2, 7.0)))) - 115 * ease.in(mv(prog(t, 11.5, 12.2)));
+    if (t < SPLIT) {
+      yCol = lerp(110, 0, ease.out(mv(prog(t, I.colecione, I.colecione + 0.8)))) - 115 * ease.in(mv(prog(t, I.titleOut, I.titleOut + 0.7)));
+      yMom = lerp(110, 0, ease.out(mv(prog(t, I.momentos, I.momentos + 0.8)))) - 115 * ease.in(mv(prog(t, I.titleOut + 0.1, I.titleOut + 0.8)));
     } else {
-      yCol = lerp(110, 0, ease.out(mv(prog(t, 27.6, 28.4))));
-      yMom = lerp(110, 0, ease.out(mv(prog(t, 27.8, 28.6))));
+      yCol = lerp(110, 0, ease.out(mv(prog(t, O.colecione, O.colecione + 0.8))));
+      yMom = lerp(110, 0, ease.out(mv(prog(t, O.momentos, O.momentos + 0.8))));
     }
-    // layout do título: à esquerda na cena do produto; centralizado (como na referência) no encerramento
-    const L = t < 13 ? { x: 190, y: 400, k: 2.0 } : { x: 640, y: 94, k: 1.6 };
+    // layout do título: à esquerda na abertura; centralizado (como na referência) no encerramento
+    const L = t < SPLIT ? { x: 190, y: 400, k: 2.0 } : { x: 640, y: 94, k: 1.6 };
     css($('mColecione'), { left: L.x + 'px', top: L.y + 'px', width: 268 * L.k + 'px', height: 54 * L.k + 'px' });
     css($('mMomentos'), { left: L.x + 'px', top: L.y + 50 * L.k + 'px', width: 426 * L.k + 'px', height: 71 * L.k + 'px' });
     css($('colecione'), { transform: `translateY(${yCol}%)` });
     css($('momentos'), { transform: `translateY(${yMom}%)` });
 
     // chamada "Cartão do BB. Peça e Use." (encerramento)
-    const pc = ease.out(mv(prog(t, 28.9, 29.7)));
+    const pc = ease.out(mv(prog(t, O.chamada[0], O.chamada[1])));
     css($('chamada'), { transform: `translateX(${lerp(-104, 0, pc)}%)` });
 
-    // cartão preto herói (cena 2)
+    // cartão preto herói (abertura)
     const hero = $('hero');
-    if (t >= 6.4 && t < 12.8) {
-      const pin = ease.out(mv(prog(t, 6.5, 8.3)));
-      const pout = ease.in(mv(prog(t, 11.6, 12.6)));
+    if (t >= I.heroIn[0] - 0.1 && t < I.heroOut[1] + 0.2) {
+      const pin = ease.out(mv(prog(t, I.heroIn[0], I.heroIn[1])));
+      const pout = ease.in(mv(prog(t, I.heroOut[0], I.heroOut[1])));
       const idle = REDUCED ? 0 : 1;
       const y = lerp(950, 0, pin) + idle * 14 * Math.sin(t * 1.3) - 120 * pout;
       const rx = lerp(35, 0, pin) + idle * 3 * Math.sin(t * 0.9);
@@ -160,44 +141,46 @@
       const rz = lerp(-30, 0, pin) + idle * 3 * Math.sin(t * 0.8);
       const sc = lerp(0.8, 1, pin) * lerp(1, 1.7, pout);
       css(hero, { display: 'block', transform: `translate3d(0,${y}px,0) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg) scale(${sc})` });
-      shine($('shine1'), t, 8.5, 9.6);
+      shine($('shine1'), t, I.shine[0], I.shine[1]);
     } else css(hero, { display: 'none' });
 
     // grupo de cartões (encerramento)
     const cl = $('cluster');
-    if (t >= 26) {
-      const p = ease.out(mv(prog(t, 26.6, 28.4)));
-      const f = REDUCED ? 0 : 10 * Math.sin((t - 28.4) * 1.2) * prog(t, 28.0, 29.0);
+    if (t >= O.cluster[0] - 0.6) {
+      const p = ease.out(mv(prog(t, O.cluster[0], O.cluster[1])));
+      const f = REDUCED ? 0 : 10 * Math.sin((t - O.cluster[1]) * 1.2) * prog(t, O.cluster[1] - 0.4, O.cluster[1] + 0.6);
       css(cl, { display: 'block', transform: `translateY(${lerp(900, 0, p) + f}px) rotate(${lerp(10, 0, p)}deg)` });
-      const s2 = $('shine2');
-      if (t < 31.5) shine(s2, t, 30.0, 31.1); else shine(s2, t, 32.4, 33.5);
+      const [sa, sb] = O.shines;
+      shine($('shine2'), t, ...(t < (sa[1] + sb[0]) / 2 ? sa : sb));
     } else css(cl, { display: 'none' });
 
-    // ===== CENA 3/4 · Detalhes (12 – 26.9 s) =====
+    // ===== Detalhes do cartão =====
     const scD = $('scDetalhes');
-    const show = t >= 12.0 && t < 26.9;
+    const show = t >= I.circle[0] && t < D.wipe[1];
     css(scD, { display: show ? 'block' : 'none' });
     if (show) {
-      if (t < 13.0) {
-        const r = ease.inOut(prog(t, 12.0, 13.0)) * 1700;
+      if (t < I.circle[1]) {
+        const r = ease.inOut(prog(t, I.circle[0], I.circle[1])) * 1700;
         scD.style.clipPath = `circle(${r}px at 1430px 540px)`;
-      } else if (t >= 26.0) {
-        scD.style.clipPath = halfPlane(NX, NY, (1 - ease.inOut(prog(t, 26.0, 26.9))) * CMAX);
+      } else if (t >= D.wipe[0]) {
+        scD.style.clipPath = halfPlane(NX, NY, (1 - ease.inOut(prog(t, D.wipe[0], D.wipe[1]))) * CMAX);
       } else scD.style.clipPath = 'none';
 
       const cam = camera(t);
       css($('diag'), {
         transform: `translate(${W / 2 - cam.c[0] * cam.z}px,${H / 2 - cam.c[1] * cam.z}px) scale(${cam.z})`,
-        opacity: prog(t, 12.4, 13.2),
+        opacity: prog(t, D.intro[0], D.intro[0] + 0.8),
       });
       covers.forEach((cv, i) => {
-        const a = D0 + STEP * i + MOVE - 0.15;
+        const a = revealAt(i);
         cv.style.transform = `scaleX(${1 - ease.out(prog(t, a, a + 0.55))})`;
       });
-      dots.forEach((d, i) => d.classList.toggle('on', t >= D0 + STEP * i + MOVE - 0.15));
-      css($('dots'), { opacity: prog(t, 13.6, 14.0) * (1 - prog(t, 24.4, 24.9)) });
+      dots.forEach((d, i) => d.classList.toggle('on', t >= revealAt(i)));
+      const endStops = D.d0 + D.step * STOPS.length;
+      css($('dots'), { opacity: prog(t, D.d0 - 0.3, D.d0) * (1 - prog(t, endStops, endStops + 0.5)) });
     }
   }
+  const revealAt = i => TL.detail.d0 + TL.detail.step * i + TL.detail.move - 0.15;
 
   function shine(el, t, a, b) {
     if (!el) return;
@@ -242,7 +225,9 @@
   }
   addEventListener('resize', fit); fit();
 
-  let t = REDUCED ? 33 : 0, playing = !REDUCED, speed = 1, last = null;
+  // Navegadores bloqueiam áudio sem um clique: o player começa pausado e toca ao apertar ▶.
+  let t = REDUCED ? DURATION - 1 : 0, playing = false, speed = 1, last = null;
+  const audio = $('audio');
   const btnPlay = $('btnPlay'), scrub = $('scrub'), timeEl = $('time');
 
   function ui() {
@@ -257,9 +242,24 @@
       if (t >= DURATION) { t = DURATION; playing = false; }
     }
     last = playing ? now : null;
+    syncAudio();
     render(t); ui();
     requestAnimationFrame(frame);
   }
+  // Áudio segue o relógio da animação (corrige deriva > 120 ms)
+  function syncAudio() {
+    if (!audio || audio.error) return;
+    if (playing && t < DURATION) {
+      if (audio.playbackRate !== speed) audio.playbackRate = speed;
+      if (Math.abs(audio.currentTime - t) > 0.12) audio.currentTime = t;
+      if (audio.paused) audio.play().catch(() => {});
+    } else if (!audio.paused) audio.pause();
+  }
+  $('btnMute').addEventListener('click', e => {
+    audio.muted = !audio.muted;
+    e.currentTarget.textContent = audio.muted ? '🔇' : '🔊';
+    e.currentTarget.setAttribute('aria-label', audio.muted ? 'Ativar som' : 'Silenciar');
+  });
   const toggle = () => { if (!playing && t >= DURATION) t = 0; playing = !playing; };
   btnPlay.addEventListener('click', toggle);
   $('btnRestart').addEventListener('click', () => { t = 0; playing = true; });
