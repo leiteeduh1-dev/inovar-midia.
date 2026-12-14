@@ -1,0 +1,98 @@
+/* Paleta extraída das referências */
+:root {
+  --amarelo: rgb(244, 245, 1);
+  --azul: #3a5cf0;
+  --ciano-linha: rgb(0, 223, 237);
+  --ciano-fundo: rgb(131, 255, 234);
+  --ui: #10162b;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--ui); color: #fff;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+
+.player { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 12px; }
+.stage-wrap { position: relative; flex: 1 1 auto; width: 100%; min-height: 0; display: flex; align-items: center; justify-content: center; }
+
+/* Palco em resolução nativa; o JS aplica scale() */
+.stage {
+  position: absolute; left: 50%; top: 50%;
+  width: 1920px; height: 1080px;
+  transform-origin: 50% 50%;
+  overflow: hidden; background: #000;
+  box-shadow: 0 20px 60px rgba(0,0,0,.5);
+}
+.scene { position: absolute; inset: 0; overflow: hidden; }
+.yellow { background: var(--amarelo); }
+.cyan { background: var(--ciano-fundo); }
+
+.asset { display: block; }
+.stage img, .stage .mask, .stage .cluster, .stage .hero { position: absolute; will-change: transform, opacity; }
+
+/* Cena 1 */
+#fachada { left: 0; top: 0; width: 1900px; height: 1266px; transform-origin: 0 0; }
+.vignette { position: absolute; inset: 0;
+  background: radial-gradient(120% 80% at 50% 45%, transparent 40%, rgba(20,10,40,.55) 100%),
+              linear-gradient(to bottom, rgba(40,20,80,.15), transparent 30%, transparent 70%, rgba(10,5,25,.5)); }
+.glow { position: absolute; width: 900px; height: 900px; left: 0; top: 0; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,250,170,.55), rgba(255,240,60,0) 65%); mix-blend-mode: screen; }
+
+/* Linhas ciano */
+.lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.lines rect { fill: none; stroke: var(--ciano-linha); stroke-width: 3.5; }
+
+/* Máscaras de texto (texto "sobe" de dentro da máscara) */
+.mask { overflow: hidden; }
+.mask img { position: relative; width: 100%; height: auto; }
+/* posição de #mColecione e #mMomentos vem do script.js (muda entre cenas) */
+#mChamada   { left: 1037px; top: 357px; width: 285px; height: 101px; }
+
+/* Grupo de cartões: 347×479 × 1.6, mesma composição da referência */
+.cluster { left: 733px; top: 314px; width: 555px; height: 766px; transform-origin: 50% 100%; }
+.cluster > img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+/* posição do cartão preto dentro do grupo: (457-458, 150-151)×1.6, 174×276×1.6 */
+.black-overlay { position: absolute; left: -1.6px; top: -1.6px; width: 278.4px; height: 441.6px; }
+
+/* Cartão herói: 174×276 × 2.4 */
+.hero-persp { position: absolute; inset: 0; perspective: 1800px; }
+.hero { left: 1221px; top: 209px; width: 418px; height: 662px; transform-style: preserve-3d;
+  filter: drop-shadow(0 40px 50px rgba(60,60,0,.35)); }
+.hero > img { width: 100%; height: 100%; }
+
+/* Brilho recortado no polígono do cartão preto (ver assets/recortes/recortes.json) */
+.shine { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen;
+  clip-path: polygon(96.55% 1.45%, 96.55% 7.97%, 67.82% 97.1%, 63.79% 98.55%, 3.45% 91.3%, 1.72% 88.41%, 30.46% 2.54%, 32.76% 1.09%);
+  background: linear-gradient(115deg, transparent 0%, transparent 40%, rgba(255,236,170,.55) 50%, transparent 60%, transparent 100%);
+  background-size: 300% 100%; background-position: 100% 0; opacity: 0; }
+
+/* Cena de detalhes: imagem 1024×748 movida por "câmera" */
+.diag { position: absolute; left: 0; top: 0; width: 1024px; height: 748px; transform-origin: 0 0; }
+.diag > img { position: absolute; left: 0; top: 0; width: 1024px; height: 748px; }
+.cover { position: absolute; background: var(--ciano-fundo); transform-origin: 100% 50%; }
+.dots { position: absolute; left: 0; right: 0; bottom: 44px; display: flex; justify-content: center; gap: 22px; }
+.dots i { width: 16px; height: 16px; border-radius: 50%; background: rgba(90,70,200,.25); transition: none; }
+.dots i.on { background: #6a4fd8; }
+
+/* Fallback de asset ausente */
+.fallback { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center;
+  background: repeating-linear-gradient(45deg, rgba(58,92,240,.18) 0 14px, rgba(58,92,240,.08) 14px 28px);
+  border: 3px dashed var(--azul); color: var(--azul); font: 700 34px/1.2 system-ui, sans-serif; border-radius: 18px; }
+
+/* Controles */
+.controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center;
+  background: rgba(255,255,255,.06); padding: 8px 12px; border-radius: 12px; }
+.controls button, .controls select { background: #26304f; color: #fff; border: 1px solid #3c4a75; border-radius: 8px;
+  font-size: 16px; min-width: 40px; height: 36px; cursor: pointer; }
+.controls button:focus-visible, .controls select:focus-visible, #scrub:focus-visible { outline: 3px solid var(--amarelo); outline-offset: 2px; }
+#scrub { width: min(40vw, 320px); accent-color: var(--amarelo); }
+.time { font-variant-numeric: tabular-nums; min-width: 64px; font-size: 14px; }
+.speed { font-size: 14px; display: flex; gap: 6px; align-items: center; }
+.note { margin: 0; font-size: 12px; opacity: .6; text-align: center; }
+
+/* Modo exportação (?render=1): só o palco, sem escala */
+body.render { background: #000; overflow: hidden; }
+body.render .player { padding: 0; display: block; }
+body.render .controls, body.render .note { display: none; }
+body.render .stage { left: 0; top: 0; transform: none !important; box-shadow: none; }
+
+:fullscreen .stage-wrap { background: #000; }

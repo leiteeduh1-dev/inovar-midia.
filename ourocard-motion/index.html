@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ourocard · Colecione momentos — estudo de Motion Graphics (16:9)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="player">
+    <!-- Palco nativo 1920×1080; escalado via JS para caber na janela -->
+    <div class="stage-wrap" id="stageWrap">
+      <div class="stage" id="stage" role="img"
+           aria-label="Animação horizontal: fachada do Banco do Brasil, cartões Ourocard, explicação das partes do cartão e encerramento com a chamada Colecione momentos — Cartão do BB. Peça e Use.">
+
+        <!-- CENA 1 · Abertura: fachada -->
+        <section class="scene" id="scFachada">
+          <img class="asset" id="fachada" src="assets/referencia-fachada.jpg" alt="" data-fallback="Fachada">
+          <div class="vignette"></div>
+          <div class="glow" id="glow"></div>
+        </section>
+
+        <!-- CENAS 2 e 5 · Fundo amarelo (produto + encerramento) -->
+        <section class="scene yellow" id="scAmarelo">
+          <svg class="lines" id="lines" viewBox="0 0 1920 1080" aria-hidden="true">
+            <rect id="rectA" x="-170" y="-250" width="340" height="500" rx="22"/>
+            <rect id="rectB" x="-260" y="-210" width="520" height="420" rx="24"/>
+            <rect id="rectC" x="-150" y="-110" width="300" height="220" rx="18"/>
+          </svg>
+
+          <div class="mask" id="mColecione"><img class="asset" id="colecione" src="assets/recortes/titulo-colecione.png" alt="Colecione" data-fallback="Colecione"></div>
+          <div class="mask" id="mMomentos"><img class="asset" id="momentos" src="assets/recortes/titulo-momentos.png" alt="momentos" data-fallback="momentos"></div>
+          <div class="mask" id="mChamada"><img class="asset" id="chamada" src="assets/recortes/chamada.png" alt="Cartão do BB. Peça e Use." data-fallback="Cartão do BB. Peça e Use."></div>
+
+          <!-- Grupo de cartões (encerramento) + cartão preto sobreposto para o brilho -->
+          <div class="cluster" id="cluster">
+            <img class="asset" id="cartoes" src="assets/recortes/cartoes.png" alt="" data-fallback="Cartões">
+            <div class="black-overlay" id="blackOverlay"><div class="shine" id="shine2"></div></div>
+          </div>
+
+          <!-- Cartão preto "herói" (cena de produto) -->
+          <div class="hero-persp">
+            <div class="hero" id="hero">
+              <img class="asset" id="preto" src="assets/recortes/cartao-preto.png" alt="" data-fallback="Cartão">
+              <div class="shine" id="shine1"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CENA 3/4 · Detalhes do cartão -->
+        <section class="scene cyan" id="scDetalhes">
+          <div class="diag" id="diag">
+            <img class="asset" src="assets/referencia-detalhes.png" alt="" data-fallback="Detalhes do cartão">
+            <!-- coberturas que "escrevem" cada legenda quando a câmera chega -->
+            <div class="cover" data-i="0" style="left:384px;top:52px;width:330px;height:40px"></div>
+            <div class="cover" data-i="1" style="left:32px;top:162px;width:146px;height:62px"></div>
+            <div class="cover" data-i="2" style="left:790px;top:264px;width:206px;height:62px"></div>
+            <div class="cover" data-i="3" style="left:32px;top:350px;width:274px;height:82px"></div>
+            <div class="cover" data-i="4" style="left:120px;top:474px;width:214px;height:32px"></div>
+            <div class="cover" data-i="5" style="left:156px;top:574px;width:266px;height:78px"></div>
+            <div class="cover" data-i="6" style="left:548px;top:566px;width:436px;height:128px"></div>
+          </div>
+          <div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- Controles -->
+    <div class="controls" id="controls">
+      <button id="btnPlay" type="button" aria-label="Pausar">❚❚</button>
+      <button id="btnRestart" type="button" aria-label="Reiniciar">↺</button>
+      <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Posição na timeline">
+      <span id="time" class="time" aria-live="off">0,0 s</span>
+      <label class="speed">Vel.
+        <select id="speed" aria-label="Velocidade">
+          <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="1.5">1,5×</option><option value="2">2×</option>
+        </select>
+      </label>
+      <button id="btnFull" type="button" aria-label="Tela cheia">⛶</button>
+    </div>
+    <p class="note">Estudo criativo / conceito — não é peça oficial nem aprovada pelo Banco do Brasil.</p>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
