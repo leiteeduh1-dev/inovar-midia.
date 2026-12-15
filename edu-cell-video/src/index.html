@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>EDU CELL — Comercial 3D</title>
+<style>
+@font-face{font-family:Orbitron;font-weight:900;src:url(/node_modules/@fontsource/orbitron/files/orbitron-latin-900-normal.woff2)}
+@font-face{font-family:Orbitron;font-weight:700;src:url(/node_modules/@fontsource/orbitron/files/orbitron-latin-700-normal.woff2)}
+@font-face{font-family:Orbitron;font-weight:500;src:url(/node_modules/@fontsource/orbitron/files/orbitron-latin-500-normal.woff2)}
+@font-face{font-family:Rajdhani;font-weight:500;src:url(/node_modules/@fontsource/rajdhani/files/rajdhani-latin-500-normal.woff2)}
+@font-face{font-family:Rajdhani;font-weight:700;src:url(/node_modules/@fontsource/rajdhani/files/rajdhani-latin-700-normal.woff2)}
+@font-face{font-family:Montserrat;font-weight:600;src:url(/node_modules/@fontsource/montserrat/files/montserrat-latin-600-normal.woff2)}
+@font-face{font-family:Montserrat;font-weight:800;src:url(/node_modules/@fontsource/montserrat/files/montserrat-latin-800-normal.woff2)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000}
+canvas#gl{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#ov{position:absolute;left:0;top:0;width:1080px;height:1920px;pointer-events:none;overflow:hidden}
+.t{position:absolute;left:0;width:1080px;text-align:center;color:#fff;opacity:0;white-space:nowrap;will-change:transform,opacity}
+.neon{color:#eaf6ff;text-shadow:0 0 6px #fff,0 0 18px #2f9bff,0 0 42px #1677ff,0 0 90px #0a4dff}
+.blue{color:#38a8ff;text-shadow:0 0 10px #1a7dff,0 0 34px #0a55ff}
+.orb{font-family:Orbitron;font-weight:900;letter-spacing:.06em}
+.orb7{font-family:Orbitron;font-weight:700;letter-spacing:.14em}
+.raj{font-family:Rajdhani;font-weight:600;letter-spacing:.32em}
+.mont{font-family:Montserrat;font-weight:600}
+.line{position:absolute;height:3px;background:linear-gradient(90deg,transparent,#3aa6ff,#fff,#3aa6ff,transparent);box-shadow:0 0 18px #1f7dff;opacity:0}
+.svc{position:absolute;left:0;width:1080px;opacity:0;text-align:center}
+.svc .idx{font-family:Orbitron;font-weight:500;font-size:30px;letter-spacing:.5em;color:#4fb2ff;text-shadow:0 0 14px #1a6dff}
+.svc .ttl{font-family:Orbitron;font-weight:900;font-size:74px;line-height:1.05;letter-spacing:.04em;color:#fff;margin-top:18px;text-shadow:0 0 8px #9fd3ff,0 0 30px #1677ff,0 0 70px #0a4dff}
+.svc .sub{font-family:Rajdhani;font-weight:500;font-size:40px;letter-spacing:.28em;color:#b9dcff;margin-top:18px}
+.hud{position:absolute;width:70px;height:70px;border-color:#3aa6ff;border-style:solid;opacity:0;filter:drop-shadow(0 0 8px #1a6dff)}
+#flash{position:absolute;inset:0;background:#cfe8ff;opacity:0;mix-blend-mode:screen}
+#fade{position:absolute;inset:0;background:#000;opacity:1}
+</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="ov">
+  <!-- scene 3 -->
+  <div id="s3a" class="t raj" style="top:1330px;font-size:46px;color:#cfe6ff">ASSISTÊNCIA TÉCNICA</div>
+  <div id="s3b" class="t orb neon" style="top:1395px;font-size:84px">ESPECIALIZADA</div>
+  <div id="s3line" class="line" style="top:1525px;left:240px;width:600px"></div>
+  <div id="s3c" class="t raj" style="top:1555px;font-size:40px;color:#7fc3ff">CELULARES <span style="color:#fff">&amp;</span> TABLETS</div>
+  <!-- scene 4 services -->
+  <div id="sv0" class="svc" style="top:1440px"><div class="idx">01 / 05</div><div class="ttl">MANUTENÇÃO</div><div class="sub">CELULARES E TABLETS</div></div>
+  <div id="sv1" class="svc" style="top:1440px"><div class="idx">02 / 05</div><div class="ttl">TROCA DE TELAS</div><div class="sub">ACABAMENTO PERFEITO</div></div>
+  <div id="sv2" class="svc" style="top:1440px"><div class="idx">03 / 05</div><div class="ttl">REPAROS<br>EM GERAL</div><div class="sub">DIAGNÓSTICO PRECISO</div></div>
+  <div id="sv3" class="svc" style="top:1440px"><div class="idx">04 / 05</div><div class="ttl">SOLUÇÕES DE<br>SOFTWARE</div><div class="sub">SISTEMA RÁPIDO E ESTÁVEL</div></div>
+  <div id="sv4" class="svc" style="top:1440px"><div class="idx">05 / 05</div><div class="ttl">DESBLOQUEIO DE<br>CONTAS GOOGLE</div><div class="sub">ACESSO DE VOLTA AO SEU APARELHO</div></div>
+  <!-- scene 5 -->
+  <div id="q0" class="t orb neon" style="top:300px;font-size:92px">QUALIDADE</div>
+  <div id="q1" class="t orb neon" style="top:300px;font-size:92px">CONFIANÇA</div>
+  <div id="q2a" class="t raj" style="top:285px;font-size:44px;color:#cfe6ff">UM ATENDIMENTO QUE</div>
+  <div id="q2b" class="t orb neon" style="top:345px;font-size:80px">FAZ A DIFERENÇA</div>
+  <!-- scene 6a -->
+  <div id="k0" class="t orb" style="top:250px;font-size:150px;color:#fff;text-shadow:0 0 30px #1677ff">QUEBROU?</div>
+  <div id="k1" class="t orb" style="top:250px;font-size:150px;color:#fff;text-shadow:0 0 30px #1677ff">TRAVOU?</div>
+  <div id="k2" class="t orb" style="top:230px;font-size:108px;line-height:1.05;color:#fff;text-shadow:0 0 30px #1677ff">PAROU DE<br>FUNCIONAR?</div>
+  <div id="k3" class="t raj" style="top:130px;font-size:64px;color:#d5ebff;letter-spacing:.4em">CONTE COM A</div>
+  <!-- final -->
+  <div id="scrim" style="position:absolute;left:0;top:900px;width:1080px;height:900px;opacity:0;background:radial-gradient(ellipse 60% 50% at 50% 50%,rgba(0,0,0,.85),rgba(0,0,0,0))"></div>
+  <div id="f0" class="t raj" style="top:1060px;font-size:50px;color:#ffffff;letter-spacing:.42em">ASSISTÊNCIA TÉCNICA</div>
+  <div id="fline" class="line" style="top:1150px;left:190px;width:700px"></div>
+  <div id="f1" class="t mont" style="top:1200px;font-size:54px;color:#fff;letter-spacing:.01em">Cuidando do seu aparelho,</div>
+  <div id="f2" class="t mont" style="top:1272px;font-size:54px;color:#fff;letter-spacing:.01em">conectando você <span class="blue" style="font-weight:800">ao que importa!</span></div>
+  <div id="f3" class="t" style="top:1500px"><div style="display:inline-flex;align-items:center;gap:26px;padding:26px 54px;border:3px solid #3aa6ff;border-radius:80px;background:rgba(5,25,60,.55);box-shadow:0 0 30px #1a6dff,inset 0 0 26px rgba(40,140,255,.35)">
+    <svg width="54" height="70" viewBox="0 0 24 31"><path d="M12 0C5.4 0 0 5.3 0 11.9 0 20.8 12 31 12 31s12-10.2 12-19.1C24 5.3 18.6 0 12 0z" fill="#3aa6ff"/><circle cx="12" cy="11.6" r="4.6" fill="#03101f"/></svg>
+    <span style="font-family:Orbitron;font-weight:900;font-size:50px;color:#fff;letter-spacing:.08em;text-shadow:0 0 18px #1a7dff">ATENDIMENTO EM CANGAS</span></div></div>
+  <div id="hud0" class="hud" style="left:50px;top:50px;border-width:4px 0 0 4px"></div>
+  <div id="hud1" class="hud" style="right:50px;top:50px;border-width:4px 4px 0 0"></div>
+  <div id="hud2" class="hud" style="left:50px;bottom:50px;border-width:0 0 4px 4px"></div>
+  <div id="hud3" class="hud" style="right:50px;bottom:50px;border-width:0 4px 4px 0"></div>
+  <div id="flash"></div>
+  <div id="fade"></div>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
