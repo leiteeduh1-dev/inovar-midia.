@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "bland": {
+      "type": "http",
+      "url": "https://api.bland.ai/v1/mcp"
+    }
+  }
+}
