@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aprovação: carrossel Master Drive</title>
+<meta name="claude:search" content="Página de aprovação de um carrossel contínuo para Instagram com cinco slides sobre um treinamento de operadores de máquinas na mineração. Mostra a visão panorâmica, os slides um a um com setas e a legenda sugerida para o post. Fundo azul-marinho com destaques em ciano.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#071a4d;--deep:#050f30;--ink:#eaf0ff;--mut:#a9bbe6;--cy:#36ccff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:linear-gradient(180deg,#0a2266,var(--bg) 40%,var(--deep));color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+main{max-width:1100px;margin:0 auto;padding:40px 18px 64px}
+h1{font:400 clamp(34px,6vw,52px)/1.05 Anton,Impact,sans-serif;text-transform:uppercase;margin:0 0 10px}
+h2{font:400 26px/1.1 Anton,Impact,sans-serif;text-transform:uppercase;margin:48px 0 14px;color:var(--cy)}
+.lead{color:var(--mut);max-width:62ch;margin:0 0 28px}
+.pano{border-radius:14px;overflow:hidden;box-shadow:0 0 0 2px var(--cy),0 0 40px rgba(54,204,255,.35)}
+.pano img{display:block;width:100%;height:auto}
+.note{color:var(--mut);font-size:14px;margin-top:10px}
+.wrap{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:32px;align-items:start}
+@media(max-width:820px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:14px;scrollbar-width:none;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.car::-webkit-scrollbar{display:none}
+.car img{flex:0 0 100%;width:100%;aspect-ratio:4/5;scroll-snap-align:start;display:block}
+.nav{display:flex;align-items:center;justify-content:space-between;margin-top:14px;gap:12px}
+button{font:800 16px Archivo,sans-serif;background:var(--cy);color:#06143d;border:0;border-radius:999px;min-width:44px;height:44px;padding:0 20px;cursor:pointer}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+button:disabled{opacity:.35;cursor:default}
+#pos{font-weight:700;color:var(--mut)}
+.cap{background:rgba(5,15,48,.6);border:1px solid #1d5f86;border-radius:14px;padding:22px 24px;white-space:pre-line}
+.list{margin:0;padding-left:20px}.list li{margin:6px 0}
+.list b{color:var(--cy)}
+.copy{margin-top:14px}
+</style></head><body><main>
+<h1>Carrossel Master Drive</h1>
+<p class="lead">Treinamento na mineração com o Anderson, o Homem-Máquina. Post de 5 slides contínuos (1080×1350): a arte continua de um slide para o outro quando a pessoa arrasta.</p>
+
+<div class="pano"><img src="panorama.jpg" alt="Visão panorâmica dos 5 slides lado a lado"></div>
+<p class="note">Visão panorâmica, para ver a continuidade entre os slides.</p>
+
+<h2>Slide a slide</h2>
+<div class="wrap">
+ <div>
+  <div class="car" id="car" tabindex="0" aria-label="Slides do carrossel">
+   <img src="slide1.jpg" alt="Slide 1: Master Drive na mineração">
+   <img src="slide2.jpg" alt="Slide 2: Anderson, o Homem-Máquina">
+   <img src="slide3.jpg" alt="Slide 3: O segredo está no RPM">
+   <img src="slide4.jpg" alt="Slide 4: três pontos do treinamento">
+   <img src="slide5.jpg" alt="Slide 5: Operador treinado rende mais">
+  </div>
+  <div class="nav"><button id="prev" aria-label="Slide anterior">←</button><span id="pos">1 / 5</span><button id="next" aria-label="Próximo slide">→</button></div>
+ </div>
+ <div>
+  <ol class="list">
+   <li><b>Capa:</b> Master Drive na mineração. Hoje o treinamento foi com os operadores.</li>
+   <li><b>Quem conduziu:</b> Anderson, o Homem-Máquina.</li>
+   <li><b>Na prática:</b> o segredo está no RPM.</li>
+   <li><b>Pontos:</b> faixa certa de RPM, mais força na carga, menos diesel.</li>
+   <li><b>Fechamento:</b> operador treinado rende mais + chamada pro direct.</li>
+  </ol>
+ </div>
+</div>
+
+<h2>Legenda sugerida</h2>
+<div class="cap" id="cap">Hoje o Master Drive foi na mineração! ⚡
+
+Treinamento com o Anderson, o nosso Homem-Máquina, direto com quem faz a máquina render no dia a dia: os operadores.
+
+O segredo está no RPM: trabalhando na faixa certa, a máquina tem mais força na hora da carga e gasta menos diesel no fim do mês.
+
+Operador treinado rende mais. E a máquina agradece. 💙
+
+Quer levar o Master Drive pra sua equipe? Chama a gente no direct.
+
+#XCMG #InovarServiços #MasterDrive #Mineração #Operador #TreinamentoDeOperadores #PessoasProcessosResultados</div>
+<button class="copy" id="copy">Copiar legenda</button>
+</main>
+<script>{
+const car=document.getElementById('car'),imgs=[...car.children],pos=document.getElementById('pos'),prev=document.getElementById('prev'),next=document.getElementById('next');
+const cur=()=>Math.round(car.scrollLeft/car.clientWidth);
+const go=i=>{i=Math.max(0,Math.min(imgs.length-1,i));car.scrollTo({left:i*car.clientWidth,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+const upd=()=>{const i=cur();pos.textContent=(i+1)+' / '+imgs.length;prev.disabled=i===0;next.disabled=i===imgs.length-1};
+car.addEventListener('scroll',upd,{passive:true});upd();
+prev.addEventListener('click',()=>go(cur()-1));next.addEventListener('click',()=>go(cur()+1));
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(cur()-1);if(e.key==='ArrowRight')go(cur()+1)});
+const cb=document.getElementById('copy');
+cb.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('cap').textContent);cb.textContent='Legenda copiada ✓'}catch(e){cb.textContent='Selecione o texto para copiar'}setTimeout(()=>cb.textContent='Copiar legenda',2500)});
+}</script>
+</body></html>
