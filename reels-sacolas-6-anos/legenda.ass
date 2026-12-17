@@ -1,0 +1,68 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Base,Montserrat SemiBold,56,&H00FFFFFF,&H00FFFFFF,&H64000000,&H00000000,0,0,0,0,100,100,3,0,1,1.5,0,2,70,70,700,1
+Style: Gold,Playfair Display BI,128,&H007AC2E6,&H007AC2E6,&H50000000,&H00000000,0,1,0,0,100,100,0,0,1,1.5,0,2,60,60,700,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:02.62,Base,,0,0,0,,{\fad(140,90)\blur3}{\fs62}{\bord14\blur18\1a&HFF&\3c&H000000&\3a&H70&}JÁ IMAGINOU FAZER\NAS SUAS COMPRAS
+Dialogue: 1,0:00:00.00,0:00:02.62,Base,,0,0,0,,{\fad(140,90)\blur3}{\fs62}JÁ IMAGINOU FAZER\NAS SUAS COMPRAS
+Dialogue: 0,0:00:02.62,0:00:05.45,Base,,0,0,860,,{\fad(140,90)\blur3}{\bord14\blur18\1a&HFF&\3c&H000000&\3a&H70&}E AINDA GANHAR UMA DESSAS
+Dialogue: 1,0:00:02.62,0:00:05.45,Base,,0,0,860,,{\fad(140,90)\blur3}E AINDA GANHAR UMA DESSAS
+Dialogue: 0,0:00:02.70,0:00:05.45,Gold,,0,0,0,,{\fad(140,90)\blur2.5\fscx86\fscy86\t(0,220,\fscx104\fscy104)\t(220,340,\fscx100\fscy100)}{\bord14\blur18\1a&HFF&\3c&H000000&\3a&H70&}sacolas?
+Dialogue: 1,0:00:02.70,0:00:05.45,Gold,,0,0,0,,{\fad(140,90)\blur2.5\fscx86\fscy86\t(0,220,\fscx104\fscy104)\t(220,340,\fscx100\fscy100)}sacolas?
+Dialogue: 0,0:00:05.58,0:00:06.72,Base,,0,0,0,,{\fad(140,90)\blur3}{\fs62}{\bord14\blur18\1a&HFF&\3c&H000000&\3a&H70&}É ISSO MESMO!
+Dialogue: 1,0:00:05.58,0:00:06.72,Base,,0,0,0,,{\fad(140,90)\blur3}{\fs62}É ISSO MESMO!
+Dialogue: 0,0:00:06.76,0:00:09.36,Base,,0,0,860,,{\fad(140,90)\blur3}{\bord14\blur18\1a&HFF&\3c&H000000&\3a&H70&}NAS COMPRAS A PARTIR DE
+Dialogue: 1,0:00:06.76,0:00:09.36,Base,,0,0,860,,{\fad(140,90)\blur3}NAS COMPRAS A PARTIR DE
+Dialogue: 0,0:00:06.84,0:00:09.36,Gold,,0,0,0,,{\fad(140,90)\blur2.5\fscx86\fscy86\t(0,220,\fscx104\fscy104)\t(220,340,\fscx100\fscy100)}{\bord14\blur18\1a&HFF&\3c&H000000&\3a&H70&}R$ 200
+Dialogue: 1,0:00:06.84,0:00:09.36,Gold,,0,0,0,,{\fad(140,90)\blur2.5\fscx86\fscy86\t(0,220,\fscx104\fscy104)\t(220,340,\fscx100\fscy100)}R$ 200
+Dialogue: 0,0:00:09.42,0:00:11.68,Base,,0,0,860,,{\fad(140,90)\blur3}{\bord14\blur18\1a&HFF&\3c&H000000&\3a&H70&}VOCÊ PODE ESCOLHER UMA DESSAS
+Dialogue: 1,0:00:09.42,0:00:11.68,Base,,0,0,860,,{\fad(140,90)\blur3}VOCÊ PODE ESCOLHER UMA DESSAS
+Dialogue: 0,0:00:09.50,0:00:11.68,Gold,,0,0,0,,{\fad(140,90)\blur2.5\fscx86\fscy86\t(0,220,\fscx104\fscy104)\t(220,340,\fscx100\fscy100)}{\bord14\blur18\1a&HFF&\3c&H000000&\3a&H70&}sacolas
+Dialogue: 1,0:00:09.50,0:00:11.68,Gold,,0,0,0,,{\fad(140,90)\blur2.5\fscx86\fscy86\t(0,220,\fscx104\fscy104)\t(220,340,\fscx100\fscy100)}sacolas
+Dialogue: 0,0:00:11.68,0:00:13.80,Base,,0,0,860,,{\fad(140,90)\blur3}{\bord14\blur18\1a&HFF&\3c&H000000&\3a&H70&}E AINDA GANHAR UM
+Dialogue: 1,0:00:11.68,0:00:13.80,Base,,0,0,860,,{\fad(140,90)\blur3}E AINDA GANHAR UM
+Dialogue: 0,0:00:11.76,0:00:13.80,Gold,,0,0,0,,{\fad(140,90)\blur2.5\fscx86\fscy86\t(0,220,\fscx104\fscy104)\t(220,340,\fscx100\fscy100)}{\bord14\blur18\1a&HFF&\3c&H000000&\3a&H70&}cupom
+Dialogue: 1,0:00:11.76,0:00:13.80,Gold,,0,0,0,,{\fad(140,90)\blur2.5\fscx86\fscy86\t(0,220,\fscx104\fscy104)\t(220,340,\fscx100\fscy100)}cupom
+Dialogue: 0,0:00:13.80,0:00:15.84,Base,,0,0,860,,{\fad(140,90)\blur3}{\bord14\blur18\1a&HFF&\3c&H000000&\3a&H70&}PARA CONCORRER A
+Dialogue: 1,0:00:13.80,0:00:15.84,Base,,0,0,860,,{\fad(140,90)\blur3}PARA CONCORRER A
+Dialogue: 0,0:00:13.88,0:00:15.84,Gold,,0,0,0,,{\fad(140,90)\blur2.5\fscx86\fscy86\t(0,220,\fscx104\fscy104)\t(220,340,\fscx100\fscy100)}{\bord14\blur18\1a&HFF&\3c&H000000&\3a&H70&}R$ 1.300
+Dialogue: 1,0:00:13.88,0:00:15.84,Gold,,0,0,0,,{\fad(140,90)\blur2.5\fscx86\fscy86\t(0,220,\fscx104\fscy104)\t(220,340,\fscx100\fscy100)}R$ 1.300
+Dialogue: 0,0:00:15.84,0:00:17.80,Base,,0,0,0,,{\fad(140,90)\blur3}{\fs62}{\bord14\blur18\1a&HFF&\3c&H000000&\3a&H70&}EM COMPRAS\NAQUI NA LOJA
+Dialogue: 1,0:00:15.84,0:00:17.80,Base,,0,0,0,,{\fad(140,90)\blur3}{\fs62}EM COMPRAS\NAQUI NA LOJA
+Dialogue: 0,0:00:17.84,0:00:19.72,Base,,0,0,860,,{\fad(140,90)\blur3}{\bord14\blur18\1a&HFF&\3c&H000000&\3a&H70&}TUDO ISSO PARA
+Dialogue: 1,0:00:17.84,0:00:19.72,Base,,0,0,860,,{\fad(140,90)\blur3}TUDO ISSO PARA
+Dialogue: 0,0:00:17.92,0:00:19.72,Gold,,0,0,0,,{\fad(140,90)\blur2.5\fscx86\fscy86\t(0,220,\fscx104\fscy104)\t(220,340,\fscx100\fscy100)}{\bord14\blur18\1a&HFF&\3c&H000000&\3a&H70&}valorizar você
+Dialogue: 1,0:00:17.92,0:00:19.72,Gold,,0,0,0,,{\fad(140,90)\blur2.5\fscx86\fscy86\t(0,220,\fscx104\fscy104)\t(220,340,\fscx100\fscy100)}valorizar você
+Dialogue: 0,0:00:19.72,0:00:22.18,Base,,0,0,0,,{\fad(140,90)\blur3}{\fs62}{\bord14\blur18\1a&HFF&\3c&H000000&\3a&H70&}CLIENTE QUE ESTÁ\NCONOSCO
+Dialogue: 1,0:00:19.72,0:00:22.18,Base,,0,0,0,,{\fad(140,90)\blur3}{\fs62}CLIENTE QUE ESTÁ\NCONOSCO
+Dialogue: 0,0:00:22.18,0:00:23.56,Base,,0,0,860,,{\fad(140,90)\blur3}{\bord14\blur18\1a&HFF&\3c&H000000&\3a&H70&}HÁ
+Dialogue: 1,0:00:22.18,0:00:23.56,Base,,0,0,860,,{\fad(140,90)\blur3}HÁ
+Dialogue: 0,0:00:22.26,0:00:23.56,Gold,,0,0,0,,{\fad(140,90)\blur2.5\fscx86\fscy86\t(0,220,\fscx104\fscy104)\t(220,340,\fscx100\fscy100)}{\bord14\blur18\1a&HFF&\3c&H000000&\3a&H70&}6 anos
+Dialogue: 1,0:00:22.26,0:00:23.56,Gold,,0,0,0,,{\fad(140,90)\blur2.5\fscx86\fscy86\t(0,220,\fscx104\fscy104)\t(220,340,\fscx100\fscy100)}6 anos
+Dialogue: 0,0:00:23.56,0:00:25.70,Base,,0,0,860,,{\fad(140,90)\blur3}{\bord14\blur18\1a&HFF&\3c&H000000&\3a&H70&}SÃO MUITAS OPÇÕES DE
+Dialogue: 1,0:00:23.56,0:00:25.70,Base,,0,0,860,,{\fad(140,90)\blur3}SÃO MUITAS OPÇÕES DE
+Dialogue: 0,0:00:23.64,0:00:25.70,Gold,,0,0,0,,{\fad(140,90)\blur2.5\fscx86\fscy86\t(0,220,\fscx104\fscy104)\t(220,340,\fscx100\fscy100)}{\bord14\blur18\1a&HFF&\3c&H000000&\3a&H70&}prêmios
+Dialogue: 1,0:00:23.64,0:00:25.70,Gold,,0,0,0,,{\fad(140,90)\blur2.5\fscx86\fscy86\t(0,220,\fscx104\fscy104)\t(220,340,\fscx100\fscy100)}prêmios
+Dialogue: 0,0:00:25.70,0:00:28.40,Base,,0,0,860,,{\fad(140,90)\blur3}{\bord14\blur18\1a&HFF&\3c&H000000&\3a&H70&}DE
+Dialogue: 1,0:00:25.70,0:00:28.40,Base,,0,0,860,,{\fad(140,90)\blur3}DE
+Dialogue: 0,0:00:25.78,0:00:28.40,Gold,,0,0,0,,{\fad(140,90)\blur2.5\fscx86\fscy86\t(0,220,\fscx104\fscy104)\t(220,340,\fscx100\fscy100)}{\bord14\blur18\1a&HFF&\3c&H000000&\3a&H70&}marcas parceiras
+Dialogue: 1,0:00:25.78,0:00:28.40,Gold,,0,0,0,,{\fad(140,90)\blur2.5\fscx86\fscy86\t(0,220,\fscx104\fscy104)\t(220,340,\fscx100\fscy100)}marcas parceiras
+Dialogue: 0,0:00:28.46,0:00:31.36,Base,,0,0,860,,{\fad(140,90)\blur3}{\bord14\blur18\1a&HFF&\3c&H000000&\3a&H70&}E VOCÊ PODE ESCOLHER A SUA
+Dialogue: 1,0:00:28.46,0:00:31.36,Base,,0,0,860,,{\fad(140,90)\blur3}E VOCÊ PODE ESCOLHER A SUA
+Dialogue: 0,0:00:28.54,0:00:31.36,Gold,,0,0,0,,{\fad(140,90)\blur2.5\fscx86\fscy86\t(0,220,\fscx104\fscy104)\t(220,340,\fscx100\fscy100)}{\bord14\blur18\1a&HFF&\3c&H000000&\3a&H70&}sacolinha
+Dialogue: 1,0:00:28.54,0:00:31.36,Gold,,0,0,0,,{\fad(140,90)\blur2.5\fscx86\fscy86\t(0,220,\fscx104\fscy104)\t(220,340,\fscx100\fscy100)}sacolinha
+Dialogue: 0,0:00:31.46,0:00:32.48,Base,,0,0,0,,{\fad(140,90)\blur3}{\fs62}{\bord14\blur18\1a&HFF&\3c&H000000&\3a&H70&}SE EU FOSSE VOCÊ,
+Dialogue: 1,0:00:31.46,0:00:32.48,Base,,0,0,0,,{\fad(140,90)\blur3}{\fs62}SE EU FOSSE VOCÊ,
+Dialogue: 0,0:00:32.50,0:00:34.13,Base,,0,0,860,,{\fad(140,90)\blur3}{\bord14\blur18\1a&HFF&\3c&H000000&\3a&H70&}NÃO FICAVA
+Dialogue: 1,0:00:32.50,0:00:34.13,Base,,0,0,860,,{\fad(140,90)\blur3}NÃO FICAVA
+Dialogue: 0,0:00:32.58,0:00:34.13,Gold,,0,0,0,,{\fad(140,90)\blur2.5\fscx86\fscy86\t(0,220,\fscx104\fscy104)\t(220,340,\fscx100\fscy100)}{\bord14\blur18\1a&HFF&\3c&H000000&\3a&H70&}de fora dessa!
+Dialogue: 1,0:00:32.58,0:00:34.13,Gold,,0,0,0,,{\fad(140,90)\blur2.5\fscx86\fscy86\t(0,220,\fscx104\fscy104)\t(220,340,\fscx100\fscy100)}de fora dessa!
