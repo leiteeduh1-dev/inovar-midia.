@@ -1,0 +1,184 @@
+{
+ "voices": {
+  "NARRADOR": "04736e4d6a644abab81e601a7d2ae4b9",
+  "SEU TONHO": "2adb28e520a148e290a0ff0aa2edfe44",
+  "DONA CIDA": "c87969f13fa44cd0841fc160fcef3526",
+  "KAUÃ": "c74381a8036d42ef99d61279c3bf220c",
+  "DONA LURDES": "74f28613269e48d19d001f0c39e901dc",
+  "BIA": "8301da3c6de141a188eb4b18a9adb787"
+ },
+ "lines": [
+  {
+   "id": 1,
+   "who": "NARRADOR",
+   "scene": "cena01",
+   "tts": "Esse ônibus só sobe... se vocês empurrarem.",
+   "caption": [
+    "ESSE ÔNIBUS",
+    "SÓ *SOBE*",
+    "SE *VOCÊS*",
+    "*EMPURRAREM*"
+   ],
+   "counter": [
+    "VOCÊS EMPURRARAM",
+    0,
+    0
+   ]
+  },
+  {
+   "id": 2,
+   "who": "SEU TONHO",
+   "scene": "cena02",
+   "tts": "Última viagem da linha setenta. Depois disso, a linha fecha.",
+   "caption": [
+    "*ÚLTIMA* VIAGEM",
+    "DA LINHA *70*",
+    "DEPOIS DISSO",
+    "A LINHA *FECHA*"
+   ],
+   "counter": [
+    "VOCÊS EMPURRARAM",
+    0,
+    0
+   ]
+  },
+  {
+   "id": 3,
+   "who": "DONA CIDA",
+   "scene": "cena03",
+   "tts": "Tonho... essa ladeira, ninguém sobe mais.",
+   "caption": [
+    "TONHO...",
+    "ESSA *LADEIRA*",
+    "NINGUÉM *SOBE* MAIS"
+   ],
+   "counter": [
+    "VOCÊS EMPURRARAM",
+    0,
+    0
+   ]
+  },
+  {
+   "id": 4,
+   "who": "KAUÃ",
+   "scene": "cena04",
+   "tts": "E por que a gente tem que subir?",
+   "caption": [
+    "E POR QUE",
+    "A GENTE TEM",
+    "QUE *SUBIR?*"
+   ],
+   "counter": [
+    "VOCÊS EMPURRARAM",
+    0,
+    0
+   ]
+  },
+  {
+   "id": 5,
+   "who": "SEU TONHO",
+   "scene": "cena07",
+   "tts": "Porque lá em cima... alguém me espera há trinta anos.",
+   "caption": [
+    "PORQUE LÁ",
+    "EM *CIMA*",
+    "ALGUÉM ME *ESPERA*",
+    "HÁ *30 ANOS*"
+   ]
+  },
+  {
+   "id": 6,
+   "who": "NARRADOR",
+   "scene": "cena06",
+   "tts": "No último ponto da linha... ela ainda está lá.",
+   "caption": [
+    "NO *ÚLTIMO* PONTO",
+    "DA LINHA",
+    "ELA AINDA",
+    "ESTÁ *LÁ*"
+   ]
+  },
+  {
+   "id": 7,
+   "who": "NARRADOR",
+   "scene": "cena09",
+   "tts": "Todo dia. Na mesma hora.",
+   "caption": [
+    "TODO *DIA*",
+    "NA MESMA *HORA*"
+   ]
+  },
+  {
+   "id": 8,
+   "who": "KAUÃ",
+   "scene": "cena08",
+   "cta": true,
+   "tts": "Corta! Quer fazer vídeos assim? Comenta ônibus, que eu te chamo no direct.",
+   "caption": [
+    "*CORTA!*",
+    "QUER FAZER",
+    "VÍDEOS ASSIM?",
+    "COMENTA *ÔNIBUS*",
+    "TE CHAMO NO *DIRECT*"
+   ]
+  },
+  {
+   "id": 9,
+   "who": "BIA",
+   "scene": "cena10",
+   "tts": "Eu empurro!",
+   "caption": [
+    "EU *EMPURRO!*"
+   ]
+  },
+  {
+   "id": 10,
+   "who": "SEU TONHO",
+   "scene": "cena02",
+   "zoom": "in_strong",
+   "tts": "Sozinho, ele não sobe. Eu preciso de vocês.",
+   "caption": [
+    "*SOZINHO*",
+    "ELE NÃO SOBE",
+    "EU PRECISO",
+    "DE *VOCÊS*"
+   ],
+   "counter": [
+    "VOCÊS EMPURRARAM",
+    0,
+    0
+   ]
+  },
+  {
+   "id": 11,
+   "who": "NARRADOR",
+   "scene": "clip",
+   "tts": "Cada curtida empurra um pouco.",
+   "caption": [
+    "CADA *CURTIDA*",
+    "EMPURRA",
+    "UM *POUCO*"
+   ],
+   "counter": [
+    "FORÇA PRA SUBIR",
+    0,
+    0,
+    1000000
+   ]
+  },
+  {
+   "id": 12,
+   "who": "NARRADOR",
+   "scene": "final",
+   "final": true,
+   "tts": "Vocês vão empurrar?",
+   "caption": [],
+   "counter": [
+    "FORÇA PRA SUBIR",
+    0,
+    0,
+    1000000
+   ]
+  }
+ ]
+}
